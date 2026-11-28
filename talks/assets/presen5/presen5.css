@@ -237,7 +237,8 @@ pre B {
 /* ------------------------------------------------------------------------- */
 /* PDF出力(印刷)用: 全スライドを1ページ1枚で並べる */
 
-#header #pdf_button {
+#header #pdf_button,
+#header #fullscreen_button {
     margin-right: 12px;
     padding: 0 8px;
     border: 1px solid #999;
