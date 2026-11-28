@@ -245,10 +245,7 @@
                 case 40: Presen.next();e.stopPropagation();break;
     
                 case 70: // f
-                    var footer = document.getElementById('footer');
-                    if (footer) {
-                        footer.style.display = footer.style.display === "none" ? "block" : "none";
-                    }
+                    Presen.toggle_fullscreen();
                     e.stopPropagation();
                     break;
     
@@ -406,6 +403,44 @@
         page_info.insertBefore(button, page_info.firstChild);
     };
 
+    // フルスクリーン: f キーか「全画面」ボタンで切り替える。
+    // iPhone の Safari のように Fullscreen API が使えないブラウザではボタンを出さない
+    Presen.fullscreen_element = function () {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+    };
+    Presen.toggle_fullscreen = function () {
+        var root = document.documentElement;
+        if (Presen.fullscreen_element()) {
+            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        } else if (root.requestFullscreen) {
+            root.requestFullscreen().catch(function () {});
+        } else if (root.webkitRequestFullscreen) {
+            root.webkitRequestFullscreen();
+        }
+    };
+    Presen.observe_fullscreen_event = function () {
+        if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+            return;
+        }
+        var button = document.createElement("button");
+        button.type = "button";
+        button.id = "fullscreen_button";
+        button.title = "フルスクリーン表示を切り替えます（f キーでも切り替わります）";
+        var update = function () {
+            button.textContent = Presen.fullscreen_element() ? "全画面を終了" : "全画面";
+        };
+        update();
+        document.addEventListener("fullscreenchange", update);
+        document.addEventListener("webkitfullscreenchange", update);
+        button.addEventListener("click", function (e) {
+            e.stopPropagation();
+            Presen.toggle_fullscreen();
+            button.blur(); // フォーカスが残ると矢印キーやスペースがボタンに取られる
+        });
+        var page_info = document.getElementById("page_info");
+        page_info.insertBefore(button, page_info.firstChild);
+    };
+
     // -------------------------------------------------------------------------
     
     document.addEventListener("DOMContentLoaded", function () {
@@ -434,6 +469,7 @@
         Presen.observe_key_event();
         Presen.observe_touch_event();
         Presen.observe_print_event();
+        Presen.observe_fullscreen_event();
     });
     
 })();
