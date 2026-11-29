@@ -233,7 +233,8 @@
         document.addEventListener("keydown", function(e) {
             switch(e.keyCode){
                 case 82: // r
-                    location.reload();
+                    // ページを再読み込みするとフルスクリーンが解除されるので、main.txt だけ読み直す
+                    Presen.reload_data();
                     break;
                 
                 case 80: // p
@@ -443,26 +444,52 @@
 
     // -------------------------------------------------------------------------
     
-    document.addEventListener("DOMContentLoaded", function () {
-        fetch('main.txt', { cache: 'no-cache' }) // GitHub Pages は max-age=600 なので、更新がすぐ見えるよう毎回確認する
+    // main.txt を取ってきて、先頭の "Format: ..." 行を見て formatter を決める
+    Presen.fetch_data = function () {
+        return fetch('main.txt', { cache: 'no-cache' }) // GitHub Pages は max-age=600 なので、更新がすぐ見えるよう毎回確認する
             .then(response => response.text())
             .then(text => {
-                try {
-                    var formatter = Presen.Formatter.Hatena;
-                    var matched = text.match(/^Format: \s*(.*)\n/);
-                    if (matched) {
-                        var format = matched[1];
-                        formatter = Presen.Formatter[format];
-                        if (!formatter) {
-                            alert("Unknown format: " + format);
-                        }
-                        text = text.substr(matched[0].length);
+                var formatter = Presen.Formatter.Hatena;
+                var matched = text.match(/^Format: \s*(.*)\n/);
+                if (matched) {
+                    var format = matched[1];
+                    formatter = Presen.Formatter[format];
+                    if (!formatter) {
+                        alert("Unknown format: " + format);
                     }
-                    Presen.init(formatter, text);
-                } catch(e) {
-                    alert(e);
+                    text = text.substr(matched[0].length);
                 }
+                return { formatter: formatter, text: text };
             });
+    };
+
+    // r キー: ページを開いたまま main.txt を読み直し、今のページ・ステップのまま描き直す
+    Presen.reload_data = function () {
+        if (!Presen.sections) {
+            return;
+        }
+        Presen.fetch_data().then(function (d) {
+            Presen.formatter = d.formatter;
+            Presen.data = d.text;
+            Presen.init_sections();
+            Presen.init_title();
+            Presen.page = Math.max(0, Math.min(Presen.page, Presen.sections.length - 1));
+            Presen.format_cache = [];
+            Presen.rewrite();
+            document.getElementById("total_page").innerHTML = Presen.sections.length;
+        }).catch(function (e) {
+            alert(e);
+        });
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+        Presen.fetch_data().then(function (d) {
+            try {
+                Presen.init(d.formatter, d.text);
+            } catch(e) {
+                alert(e);
+            }
+        });
     
         document.body.classList.add('takahashi');
     
