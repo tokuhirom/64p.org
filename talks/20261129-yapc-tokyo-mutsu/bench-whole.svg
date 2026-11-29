@@ -4,34 +4,36 @@
 <text x="60" y="70" font-size="40" font-weight="700" fill="#1f2937">mutsu は Rakudo の何倍速い？（起動込み）</text>
 <text x="62" y="112" font-size="22" fill="#5b6472">スクリプト全体の実行時間 / Rakudo v2026.11 / 横軸は対数</text>
 <line x1="330.0" x2="330.0" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
-<text x="330.0" y="660" font-size="18" fill="#5b6472" text-anchor="middle">30倍速い</text>
-<line x1="546.3" x2="546.3" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
-<text x="546.3" y="660" font-size="18" fill="#5b6472" text-anchor="middle">10倍</text>
-<line x1="682.8" x2="682.8" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
-<text x="682.8" y="660" font-size="18" fill="#5b6472" text-anchor="middle">5倍</text>
-<line x1="863.1" x2="863.1" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
-<text x="863.1" y="660" font-size="18" fill="#5b6472" text-anchor="middle">2倍</text>
-<line x1="999.6" x2="999.6" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
-<text x="999.6" y="660" font-size="18" fill="#5b6472" text-anchor="middle">同じ</text>
-<line x1="1136.1" x2="1136.1" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
-<text x="1136.1" y="660" font-size="18" fill="#5b6472" text-anchor="middle">2倍遅い</text>
-<text x="987.6" y="156" font-size="20" fill="#257de0" text-anchor="end" font-weight="700">← mutsu が速い</text>
-<text x="1011.6" y="156" font-size="20" fill="#ec4647" font-weight="700">Rakudo が速い →</text>
+<text x="330.0" y="660" font-size="18" fill="#5b6472" text-anchor="middle">50倍速い</text>
+<line x1="491.3" x2="491.3" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
+<text x="491.3" y="660" font-size="18" fill="#5b6472" text-anchor="middle">20倍</text>
+<line x1="613.3" x2="613.3" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
+<text x="613.3" y="660" font-size="18" fill="#5b6472" text-anchor="middle">10倍</text>
+<line x1="735.4" x2="735.4" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
+<text x="735.4" y="660" font-size="18" fill="#5b6472" text-anchor="middle">5倍</text>
+<line x1="896.7" x2="896.7" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
+<text x="896.7" y="660" font-size="18" fill="#5b6472" text-anchor="middle">2倍</text>
+<line x1="1018.7" x2="1018.7" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1018.7" y="660" font-size="18" fill="#5b6472" text-anchor="middle">同じ</text>
+<line x1="1140.7" x2="1140.7" y1="170" y2="630" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1140.7" y="660" font-size="18" fill="#5b6472" text-anchor="middle">2倍遅い</text>
+<text x="1006.7" y="156" font-size="20" fill="#257de0" text-anchor="end" font-weight="700">← mutsu が速い</text>
+<text x="1030.7" y="156" font-size="20" fill="#ec4647" font-weight="700">Rakudo が速い →</text>
 <text x="310" y="220" font-size="26" fill="#1f2937" text-anchor="end">起動</text>
-<rect x="363.7" y="198" width="635.9" height="36" rx="4" fill="#257de0"/>
-<text x="377.7" y="225" font-size="24" font-weight="700" fill="#fff" text-anchor="start">25倍速い</text>
+<rect x="439.8" y="198" width="578.9" height="36" rx="4" fill="#257de0"/>
+<text x="453.8" y="225" font-size="24" font-weight="700" fill="#fff" text-anchor="start">27倍速い</text>
 <text x="310" y="312" font-size="26" fill="#1f2937" text-anchor="end">Grammar (JSON::Tiny)</text>
-<rect x="555.9" y="290" width="443.7" height="36" rx="4" fill="#257de0"/>
-<text x="569.9" y="317" font-size="24" font-weight="700" fill="#fff" text-anchor="start">9.5倍速い</text>
+<rect x="594.1" y="290" width="424.6" height="36" rx="4" fill="#257de0"/>
+<text x="608.1" y="317" font-size="24" font-weight="700" fill="#fff" text-anchor="start">11倍速い</text>
 <text x="310" y="404" font-size="26" fill="#1f2937" text-anchor="end">マンデルブロ集合</text>
-<rect x="660.0" y="382" width="339.6" height="36" rx="4" fill="#257de0"/>
-<text x="674.0" y="409" font-size="24" font-weight="700" fill="#fff" text-anchor="start">5.6倍速い</text>
+<rect x="405.8" y="382" width="612.9" height="36" rx="4" fill="#257de0"/>
+<text x="419.8" y="409" font-size="24" font-weight="700" fill="#fff" text-anchor="start">32倍速い</text>
 <text x="310" y="496" font-size="26" fill="#1f2937" text-anchor="end">メソッド呼び出し</text>
-<rect x="769.2" y="474" width="230.4" height="36" rx="4" fill="#257de0"/>
-<text x="783.2" y="501" font-size="24" font-weight="700" fill="#fff" text-anchor="start">3.2倍速い</text>
+<rect x="732.7" y="474" width="286.0" height="36" rx="4" fill="#257de0"/>
+<text x="746.7" y="501" font-size="24" font-weight="700" fill="#fff" text-anchor="start">5.1倍速い</text>
 <text x="310" y="588" font-size="26" fill="#1f2937" text-anchor="end">fib</text>
-<rect x="963.0" y="566" width="36.6" height="36" rx="4" fill="#257de0"/>
-<text x="951.0" y="593" font-size="24" font-weight="700" fill="#1f2937" text-anchor="end">1.2倍速い</text>
-<line x1="999.6" x2="999.6" y1="170" y2="630" stroke="#1f2937" stroke-width="2"/>
-<text x="60" y="696" font-size="15" fill="#5b6472">出典: tokuhirom/mutsu bench-data, run 2026-11-27T14:41:03Z, commit 8dca80ff57dc3746fd5aac861126b1f4e0283864。JIT on。7回の中央値</text>
+<rect x="433.4" y="566" width="585.3" height="36" rx="4" fill="#257de0"/>
+<text x="447.4" y="593" font-size="24" font-weight="700" fill="#fff" text-anchor="start">28倍速い</text>
+<line x1="1018.7" x2="1018.7" y1="170" y2="630" stroke="#1f2937" stroke-width="2"/>
+<text x="60" y="696" font-size="15" fill="#5b6472">出典: tokuhirom/mutsu bench-data, run 2026-11-29T04:49:46Z, commit 734afb6f770a8988eb0439086992714093620218。JIT on。7回の中央値</text>
 </svg>

@@ -1,14 +1,14 @@
-# tokuhirom/mutsu bench-data, run 2026-11-27T14:41:03Z, commit 8dca80ff57dc3746fd5aac861126b1f4e0283864
+# tokuhirom/mutsu bench-data, run 2026-11-29T04:49:46Z, commit 734afb6f770a8988eb0439086992714093620218
 # rakudo: Welcome to Rakudo™ v2026.11.
 # 7 回の中央値。ratio = mutsu / rakudo（小さいほど mutsu が速い）
 benchmark	mutsu_s	rakudo_s	ratio
-bench-startup+jit	0.0063	0.1593	0.04
-bench-grammar-json-tiny+jit	0.0750	0.7141	0.11
-bench-mandelbrot+jit	0.0576	0.3232	0.18
-method-call+jit	0.0886	0.2855	0.31
-bench-fib+jit	0.2690	0.3240	0.83
-bench-grammar-json-tiny@section+jit	0.0146	0.0846	0.17
-bench-regex-match@section+jit	0.0366	0.3585	0.10
-bench-yaml-parse-big@section+jit	0.0453	0.0315	1.44
-bench-json-fast-spdx@section+jit	0.0485	0.0552	0.88
-bench-multi-dispatch@section+jit	0.2865	0.2979	0.96
+bench-startup+jit	0.0046	0.1233	0.04
+bench-grammar-json-tiny+jit	0.0464	0.5175	0.09
+bench-mandelbrot+jit	0.0164	0.5330	0.03
+method-call+jit	0.0545	0.2767	0.20
+bench-fib+jit	0.0266	0.7394	0.04
+bench-grammar-json-tiny@section+jit	0.0096	0.0581	0.17
+bench-regex-match@section+jit	0.0170	0.2216	0.08
+bench-yaml-parse-big@section+jit	0.0135	0.0193	0.70
+bench-json-fast-spdx@section+jit	0.0218	0.0390	0.56
+bench-multi-dispatch@section+jit	0.1659	0.2110	0.79

@@ -87,7 +87,7 @@ def render(items, data, title, subtitle, source, out):
     W, H = 1280, 720
     left, right = 330, 1180        # バーの描画範囲
     top, row = 190, 92
-    lo, hi = math.log10(1 / 30), math.log10(2.5)   # 横軸: 30倍速い 〜 2.5倍遅い（対数）
+    lo, hi = math.log10(1 / 50), math.log10(2.5)   # 横軸: 50倍速い 〜 2.5倍遅い（対数）
     X = lambda ratio: left + (math.log10(ratio) - lo) / (hi - lo) * (right - left)
     x1 = X(1)
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" font-family="sans-serif">',
@@ -96,7 +96,7 @@ def render(items, data, title, subtitle, source, out):
          f'<text x="60" y="70" font-size="40" font-weight="700" fill="{INK}">{escape(title)}</text>',
          f'<text x="62" y="112" font-size="22" fill="{MUTED}">{escape(subtitle)}</text>']
     # 目盛り
-    for ratio, text in [(1/30, "30倍速い"), (1/10, "10倍"), (1/5, "5倍"), (1/2, "2倍"), (1, "同じ"), (2, "2倍遅い")]:
+    for ratio, text in [(1/50, "50倍速い"), (1/20, "20倍"), (1/10, "10倍"), (1/5, "5倍"), (1/2, "2倍"), (1, "同じ"), (2, "2倍遅い")]:
         x = X(ratio)
         s.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top - 20}" y2="{top + row * len(items) - 20}" stroke="{GRID}" stroke-width="1"/>')
         s.append(f'<text x="{x:.1f}" y="{top + row * len(items) + 10}" font-size="18" fill="{MUTED}" text-anchor="middle">{text}</text>')
