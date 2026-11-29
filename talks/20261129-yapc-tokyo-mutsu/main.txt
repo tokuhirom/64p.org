@@ -554,15 +554,15 @@ bench CI というのを作った
 <div class="en">But this is not a fair comparison<br>It includes Rakudo's startup and JIT warm-up<br>and the benchmarks are the ones mutsu has been optimizing for</div>
 ----
 <img src="bench-section.svg" style="max-width:95%; max-height:80vh;">
-<!-- @section 系列。起動とウォームアップを除いた時間 -->
+<!-- @section 系列。起動とウォームアップを除いた時間。項目は起動込みのグラフと同じ並び -->
 <div class="en">Comparing only the workload (startup and warm-up excluded)</div>
 ----
-グラフに出していないベンチには、まだ Rakudo が速いものもある
-→ クラスのインスタンス生成とメソッド呼び出し: 3.4倍遅い
+処理部分だけだと、まだ Rakudo が速いものもある
+→ クラス生成: 3.4倍遅い
 → JSON::Fast の encode: 2.8倍遅い
 → MoarVM の spesh / JIT は、温まると強い
 <!-- bench-data 734afb6f (2026-11-29T04:49Z, Rakudo 2026.11)、JIT on・処理部分だけ: bench-class@section+jit 3.39, bench-json-fast-encode@section+jit 2.80 -->
-<div class="en">Some benchmarks not on these graphs are still faster on Rakudo<br>Class instantiation and method calls: 3.4x slower / JSON::Fast encode: 2.8x slower<br>MoarVM's spesh / JIT are strong once warmed up</div>
+<div class="en">Looking only at the workload, Rakudo is still faster in some cases<br>Class instantiation: 3.4x slower / JSON::Fast encode: 2.8x slower<br>MoarVM's spesh / JIT are strong once warmed up</div>
 ----
 何をやって速くしたかは ADR と news/ に全部書いてある
 → よかったら覗いてみてください

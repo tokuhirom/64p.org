@@ -125,7 +125,7 @@ EN = {
 "少なくとも、言語仕様そのものが重いわけではなさそう": "At least the language itself doesn't seem to be what makes startup slow<br>Implement builtins in Rust, keep trimming startup work,<br>and it shrinks to this",
 "ただ、これは公平な比較ではない": "But this is not a fair comparison<br>It includes Rakudo's startup and JIT warm-up<br>and the benchmarks are the ones mutsu has been optimizing for",
 "<img src=\"bench-section.svg\" style=\"max-width:95%; max-height:80vh;\">": "Comparing only the workload (startup and warm-up excluded)",
-"グラフに出していないベンチには、まだ Rakudo が速いものもある": "Some benchmarks not on these graphs are still faster on Rakudo<br>Class instantiation and method calls: 3.4x slower / JSON::Fast encode: 2.8x slower<br>MoarVM's spesh / JIT are strong once warmed up",
+"処理部分だけだと、まだ Rakudo が速いものもある": "Looking only at the workload, Rakudo is still faster in some cases<br>Class instantiation: 3.4x slower / JSON::Fast encode: 2.8x slower<br>MoarVM's spesh / JIT are strong once warmed up",
 "何をやって速くしたかは ADR と news/ に全部書いてある": "Everything we did to speed things up is written in the ADRs and news/<br>Please take a look",
 "*もう一つの実装": "Another implementation",
 "開発の途中で Raku++ (rakupp) の存在に気づく": "Midway, I learned about Raku++ (rakupp)<br>a Raku implementation written from scratch in C++17 by Andrew Shitov",
