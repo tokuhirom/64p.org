@@ -538,10 +538,10 @@ bench CI というのを作った
 <div class="en">How many times faster is mutsu than Rakudo? (whole script, including startup)</div>
 ----
 起動
-- rakudo 159ms
-- mutsu 6ms
-<!-- bench-vs-rakudo.tsv の bench-startup+jit。当日 gen-bench-graph.py で取り直したら合わせて更新 -->
-<div class="en">Startup: Rakudo 159ms / mutsu 6ms</div>
+- rakudo 123ms
+- mutsu 4.6ms
+<!-- bench-vs-rakudo.tsv の bench-startup+jit（bench-data 734afb6f, 2026-11-29T04:49Z, Rakudo 2026.11）。gen-bench-graph.py で取り直したら合わせて更新 -->
+<div class="en">Startup: Rakudo 123ms / mutsu 4.6ms</div>
 ----
 少なくとも、言語仕様そのものが重いわけではなさそう
 → 組み込みを Rust で持って
@@ -557,9 +557,12 @@ bench CI というのを作った
 <!-- @section 系列。起動とウォームアップを除いた時間 -->
 <div class="en">Comparing only the workload (startup and warm-up excluded)</div>
 ----
-MoarVM の spesh / JIT は、温まると強い
-→ mutsu 側にもまだまだ伸びしろがある
-<div class="en">MoarVM's spesh / JIT are strong once warmed up<br>mutsu still has plenty of room to grow</div>
+グラフに出していないベンチには、まだ Rakudo が速いものもある
+→ クラスのインスタンス生成とメソッド呼び出し: 3.4倍遅い
+→ JSON::Fast の encode: 2.8倍遅い
+→ MoarVM の spesh / JIT は、温まると強い
+<!-- bench-data 734afb6f (2026-11-29T04:49Z, Rakudo 2026.11)、JIT on・処理部分だけ: bench-class@section+jit 3.39, bench-json-fast-encode@section+jit 2.80 -->
+<div class="en">Some benchmarks not on these graphs are still faster on Rakudo<br>Class instantiation and method calls: 3.4x slower / JSON::Fast encode: 2.8x slower<br>MoarVM's spesh / JIT are strong once warmed up</div>
 ----
 何をやって速くしたかは ADR と news/ に全部書いてある
 → よかったら覗いてみてください
@@ -761,12 +764,14 @@ mutsu 1.0.0 をリリースしました！！！
 <!-- mutsu ADR-0004 §2.3: 今の JIT は guard/deopt/OSR exit を持たない（コンパイルできるかを静的に決めて、できない関数は丸ごと除外）。docs/rakupp-gap-survey.md、PLAN.md「Next cycle (December 2026)」3. Ecosystem wall time -->
 <div class="en">Add deoptimization to the JIT<br>Today it can't speculate on types and fall back when the guess is wrong<br>Get faster (comparing with Raku++ pointed at startup page faults, memory allocation and cache misses)<br>Bring ecosystem test-suite run times to Rakudo's level</div>
 ----
-native kernels (ADR-19288、11/28 に採用)
+native kernels (ADR-19288、11/28 に採用、もう入った)
 → 整数・浮動小数だけで完結する関数やループを、型付きのネイティブコードにする
 → 続けられなくなったら、最初から普通の経路でやり直す
 → Raku++ の integer kernel がヒント
+→ 入れたら fib が Rakudo の 1.2倍速 → 28倍速に
 <!-- mutsu docs/adr/19288-native-int-num-kernels.md: Accepted 2026-11-28。closed int/num regions を Cranelift で型付きに lowering、bail したら region を先頭から generic path で再実行 (D4)。ADR-0004 の no deopt ルールは維持。rakupp の src/IntKernel.cpp (CHANGELOG v5.2.0 "fib −97%") を調べた上での設計。対象: fib/tak/mandelbrot/int-arith など rakupp と 7〜20倍の命令数差がある行 -->
-<div class="en">Native kernels (ADR-19288, accepted on Nov 28)<br>Compile functions and loops that only use integers and floats into typed native code<br>If a kernel can't continue, rerun it from the start on the normal path<br>Raku++'s integer kernels gave us the idea</div>
+<!-- stage 1 (sub kernels) 081ca6e76 2026-11-28T00:34Z、stage 2 (loop kernels) 2026-11-28T01:22Z。bench-fib+jit の mutsu 中央値 0.263s (6cfeca65a, 11-27T23:14Z) → 0.013s (869c747f9, 11-28T05:12Z)。比は bench-vs-rakudo.tsv の新旧スナップショット (0.830 → 0.036) -->
+<div class="en">Native kernels (ADR-19288, accepted on Nov 28, already landed)<br>Compile functions and loops that only use integers and floats into typed native code<br>If a kernel can't continue, rerun it from the start on the normal path<br>Raku++'s integer kernels gave us the idea<br>With them, fib went from 1.2x to 28x faster than Rakudo</div>
 ----
 *巨人の肩の上
 <div class="en">On the shoulders of giants</div>

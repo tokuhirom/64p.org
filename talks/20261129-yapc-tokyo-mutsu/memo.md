@@ -284,6 +284,7 @@ https://github.com/tokuhirom/mutsu/blob/main/docs/rakupp-gap-survey.md
 - ✅ JIT の deoptimization は native kernels とは別に入れる予定（tokuhirom 談）。最初の JIT（ADR-0004）で入れなかったのは、当時はまだ時期じゃなかっただけ。native kernels は「deopt しない」ルールのまま（途中で戻らず最初からやり直す）なので、質問されたらこの違いを説明する
 - ✅ ADR-19288「Native kernels」（2026-11-28 採用）: 整数・浮動小数だけで閉じた sub / ループを Cranelift で型付きのネイティブコードにし、続行できなければ region を先頭から通常経路で再実行。ADR-0004 の「deopt しない」ルールは維持。Raku++ の IntKernel（v5.2.0 で fib −97%）を調べて決めた設計。fib/tak/mandelbrot/int-arith で Raku++ と命令数が 7〜20倍差
   - https://github.com/tokuhirom/mutsu/blob/main/docs/adr/19288-native-int-num-kernels.md
+- ✅ 11/28 中に実装も入った: stage 1（sub kernels）081ca6e76 2026-11-28T00:34Z、stage 2（loop kernels）01:22Z。bench-fib+jit の mutsu 中央値 0.263s → 0.013s。スライドは「もう入った」「fib が 1.2倍速 → 28倍速」に更新
 
 ## Raku Weekly への改名
 
@@ -331,13 +332,14 @@ https://github.com/tokuhirom/mutsu/blob/main/docs/rakupp-gap-survey.md
 ## 当日更新
 
 - [x] ベンチのグラフを Rakudo 2026.11 の計測で描き直した（bench-data 8dca80ff, 2026-11-27T14:41Z）。当日さらに新しい計測があれば同じコマンドで更新
+- [x] 11/29 朝に bench-data 734afb6f（2026-11-29T04:49Z）で取り直した。native kernels が入って fib 1.2→28倍速、マンデルブロ集合 5.6→32倍速、YAML パースは 1.4倍遅い → 1.4倍速いに逆転。起動は rakudo 123ms / mutsu 4.6ms。「温まると強い」スライドの根拠は、グラフ外でまだ Rakudo が速い bench-class@section+jit 3.39 / bench-json-fast-encode@section+jit 2.80 に差し替え
 
 - [ ] `node check-layout.js` が OK（スライドを直したら毎回）
 
 - [ ] Roast の数: mutsu で `scripts/roast-compat.py count`、HISTORY.tsv の `spec_pass` 列に実測が入っているか確認（PR #19043 以降、定期実行で入る）
 - [ ] グラフ再生成: `python3 gen-history-graph.py ../../../mutsu/HISTORY.tsv history-pass.svg`（spec_pass があれば橙線で重なる）
 - [ ] コミット数・PR 数・issue 数・open issue 数
-- [ ] ベンチ（bench-data ブランチの最新コミット）
+- [x] ベンチ（bench-data ブランチの最新コミット）→ 734afb6f で更新済み
 - [ ] ecosystem pass rate
 - [ ] Raku++ の README（バージョン・Roast）
 - [ ] 1.0.0 のリリース日
