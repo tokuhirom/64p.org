@@ -22,21 +22,24 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent
 SNAPSHOT = ROOT / "bench-vs-rakudo.tsv"
 
-# (bench-history.tsv の benchmark 名, スライドに出す名前)
-WHOLE = [
-    ("bench-startup+jit", "起動"),
-    ("bench-grammar-json-tiny+jit", "Grammar (JSON::Tiny)"),
-    ("bench-mandelbrot+jit", "マンデルブロ集合"),
-    ("method-call+jit", "メソッド呼び出し"),
-    ("bench-fib+jit", "fib"),
+# (bench-history.tsv のベンチ名, スライドに出す名前)。2枚のグラフは同じ並びにする。
+#   起動込み:   <ベンチ名>+jit
+#   処理部分:   <ベンチ名>@section+jit
+# mutsu が負けているもの（クラス生成、JSON::Fast の encode）も入れる。
+ITEMS = [
+    ("bench-fib", "fib"),
+    ("bench-mandelbrot", "マンデルブロ集合"),
+    ("bench-regex-match", "正規表現マッチ"),
+    ("bench-grammar-json-tiny", "Grammar (JSON::Tiny)"),
+    ("bench-yaml-parse-big", "YAML パース"),
+    ("method-call", "メソッド呼び出し"),
+    ("bench-class", "クラス生成"),
+    ("bench-json-fast-encode", "JSON::Fast encode"),
 ]
-SECTION = [
-    ("bench-grammar-json-tiny@section+jit", "Grammar (JSON::Tiny)"),
-    ("bench-regex-match@section+jit", "正規表現マッチ"),
-    ("bench-yaml-parse-big@section+jit", "YAML パース"),
-    ("bench-json-fast-spdx@section+jit", "JSON::Fast"),
-    ("bench-multi-dispatch@section+jit", "multi dispatch"),
-]
+WHOLE = [(f"{b}+jit", name) for b, name in ITEMS]
+SECTION = [(f"{b}@section+jit", name) for b, name in ITEMS]
+# 起動の ms（スライドの「起動」）用。グラフには出さない
+STARTUP = "bench-startup+jit"
 
 FASTER = "#257de0"  # mutsu が速い（dataviz の参照パレット blue）
 SLOWER = "#ec4647"  # Rakudo が速い（同 red）
@@ -45,7 +48,7 @@ INK, MUTED, GRID = "#1f2937", "#5b6472", "#e5e7eb"
 
 def take_snapshot(src, rakudo):
     rows = list(csv.DictReader(open(src), delimiter="\t"))
-    wanted = {b for b, _ in WHOLE + SECTION}
+    wanted = {b for b, _ in WHOLE + SECTION} | {STARTUP}
     by_commit = {}
     for r in rows:
         if r["benchmark"] in wanted and r["ratio_mutsu_over_raku"] not in ("", "NA") \
@@ -61,7 +64,7 @@ def take_snapshot(src, rakudo):
         f.write(f"# rakudo: {next(iter(got.values()))['rakudo']}\n")
         f.write("# 7 回の中央値。ratio = mutsu / rakudo（小さいほど mutsu が速い）\n")
         f.write("benchmark\tmutsu_s\trakudo_s\tratio\n")
-        for b, _ in WHOLE + SECTION:
+        for b in [STARTUP] + [b for b, _ in WHOLE + SECTION]:
             r = got[b]
             f.write(f"{b}\t{r['mutsu_median_s']}\t{r['raku_median_s']}\t{r['ratio_mutsu_over_raku']}\n")
 
@@ -86,8 +89,10 @@ def label(ratio):
 def render(items, data, title, subtitle, source, out):
     W, H = 1280, 720
     left, right = 330, 1180        # バーの描画範囲
-    top, row = 190, 92
-    lo, hi = math.log10(1 / 50), math.log10(2.5)   # 横軸: 50倍速い 〜 2.5倍遅い（対数）
+    top = 190
+    row = min(92, (H - top - 80) / len(items))   # 項目数に合わせて行の高さを決める
+    bar = min(36, row * 0.62)
+    lo, hi = math.log10(1 / 50), math.log10(5)   # 横軸: 50倍速い 〜 5倍遅い（対数）
     X = lambda ratio: left + (math.log10(ratio) - lo) / (hi - lo) * (right - left)
     x1 = X(1)
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" font-family="sans-serif">',
@@ -96,7 +101,7 @@ def render(items, data, title, subtitle, source, out):
          f'<text x="60" y="70" font-size="40" font-weight="700" fill="{INK}">{escape(title)}</text>',
          f'<text x="62" y="112" font-size="22" fill="{MUTED}">{escape(subtitle)}</text>']
     # 目盛り
-    for ratio, text in [(1/50, "50倍速い"), (1/20, "20倍"), (1/10, "10倍"), (1/5, "5倍"), (1/2, "2倍"), (1, "同じ"), (2, "2倍遅い")]:
+    for ratio, text in [(1/50, "50倍速い"), (1/20, "20倍"), (1/10, "10倍"), (1/5, "5倍"), (1/2, "2倍"), (1, "同じ"), (2, "2倍遅い"), (4, "4倍遅い")]:
         x = X(ratio)
         s.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top - 20}" y2="{top + row * len(items) - 20}" stroke="{GRID}" stroke-width="1"/>')
         s.append(f'<text x="{x:.1f}" y="{top + row * len(items) + 10}" font-size="18" fill="{MUTED}" text-anchor="middle">{text}</text>')
@@ -109,13 +114,14 @@ def render(items, data, title, subtitle, source, out):
         x = X(ratio)
         color = FASTER if ratio <= 1 else SLOWER
         bx, bw = (x, x1 - x) if ratio <= 1 else (x1, x - x1)
-        s.append(f'<text x="{left - 20}" y="{y + 30}" font-size="26" fill="{INK}" text-anchor="end">{escape(name)}</text>')
-        s.append(f'<rect x="{bx:.1f}" y="{y + 8}" width="{max(bw, 3):.1f}" height="36" rx="4" fill="{color}"/>')
+        mid = y + 8 + bar / 2
+        s.append(f'<text x="{left - 20}" y="{mid + 9:.1f}" font-size="26" fill="{INK}" text-anchor="end">{escape(name)}</text>')
+        s.append(f'<rect x="{bx:.1f}" y="{y + 8}" width="{max(bw, 3):.1f}" height="{bar:.1f}" rx="4" fill="{color}"/>')
         if bw > 220:   # 長いバーはバーの中に白で書く（左の項目名とぶつからないように）
             lx, anchor, ink = (bx + 14, "start", "#fff") if ratio <= 1 else (bx + bw - 14, "end", "#fff")
         else:
             lx, anchor, ink = ((x - 12, "end", INK) if ratio <= 1 else (x + 12, "start", INK))
-        s.append(f'<text x="{lx:.1f}" y="{y + 35}" font-size="24" font-weight="700" fill="{ink}" text-anchor="{anchor}">{label(ratio)}</text>')
+        s.append(f'<text x="{lx:.1f}" y="{mid + 8:.1f}" font-size="24" font-weight="700" fill="{ink}" text-anchor="{anchor}">{label(ratio)}</text>')
     s.append(f'<line x1="{x1:.1f}" x2="{x1:.1f}" y1="{top - 20}" y2="{top + row * len(items) - 20}" stroke="{INK}" stroke-width="2"/>')
     s.append(f'<text x="60" y="{H - 24}" font-size="15" fill="{MUTED}">{escape(source)}</text>')
     s.append("</svg>")
@@ -135,9 +141,9 @@ def main():
            f"スクリプト全体の実行時間 / Rakudo v{rakudo} / 横軸は対数", src, ROOT / "bench-whole.svg")
     render(SECTION, data, "処理部分だけで比べると",
            f"起動とウォームアップを除いた時間 / Rakudo v{rakudo} / 横軸は対数", src, ROOT / "bench-section.svg")
-    for b, _ in WHOLE + SECTION:
+    for b in [STARTUP] + [b for b, _ in WHOLE + SECTION]:
         ratio = float(data[b]["mutsu_s"]) / float(data[b]["rakudo_s"])
-        print(b, f"{ratio:.3f}", label(ratio))
+        print(b, data[b]["mutsu_s"], data[b]["rakudo_s"], f"{ratio:.3f}", label(ratio))
 
 
 if __name__ == "__main__":

@@ -332,7 +332,7 @@ https://github.com/tokuhirom/mutsu/blob/main/docs/rakupp-gap-survey.md
 ## 当日更新
 
 - [x] ベンチのグラフを Rakudo 2026.11 の計測で描き直した（bench-data 8dca80ff, 2026-11-27T14:41Z）。当日さらに新しい計測があれば同じコマンドで更新
-- [x] 11/29 朝に bench-data 734afb6f（2026-11-29T04:49Z）で取り直した。native kernels が入って fib 1.2→28倍速、マンデルブロ集合 5.6→32倍速、YAML パースは 1.4倍遅い → 1.4倍速いに逆転。起動は rakudo 123ms / mutsu 4.6ms。「温まると強い」スライドの根拠は、グラフ外でまだ Rakudo が速い bench-class@section+jit 3.39 / bench-json-fast-encode@section+jit 2.80 に差し替え
+- [x] 11/29 朝に bench-data 734afb6f（2026-11-29T04:49Z）で取り直した。native kernels が入って fib 1.2→28倍速、マンデルブロ集合 5.6→32倍速、YAML パースは 1.4倍遅い → 1.4倍速いに逆転。起動は rakudo 123ms / mutsu 4.6ms。その後、2枚のグラフを同じ8項目（fib・マンデルブロ集合・正規表現マッチ・Grammar・YAML・メソッド呼び出し・クラス生成・JSON::Fast encode）にそろえ、mutsu が負けている bench-class（処理部分 3.4倍遅い）と bench-json-fast-encode（同 2.8倍遅い）も入れた。起動はグラフから外して「起動」スライドだけで見せる。処理部分で Rakudo が速いのは他に bench-json-fast（encode+decode）2.0倍、bench-threads 1.2倍、bench-json-fast-decode ほぼ同じ
 
 - [ ] `node check-layout.js` が OK（スライドを直したら毎回）
 
