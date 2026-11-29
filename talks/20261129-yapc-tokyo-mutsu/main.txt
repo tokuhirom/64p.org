@@ -38,9 +38,10 @@ tokuhirom
 - まとめ
 <div class="en">Agenda<br>A bit of Raku history / Why build it, and how big it is now / How it was built (KPIs, parser, bytecode, GC, JIT)<br>Benchmarks / Another implementation, and how the Raku world changed / Where things stand, demo, what's next / Wrap-up</div>
 ----
-Raku はご存知？
-Perl6 と呼ばれていたもの
-<div class="en">Do you know Raku?<br>It used to be called Perl 6</div>
+Larry が Raku の話をしてたから
+→ ちょっと気になってますよね！？
+→ Raku = Perl6 と呼ばれていたもの
+<div class="en">Larry was talking about Raku,<br>so you're a little curious now, right!?<br>Raku is what used to be called Perl 6</div>
 ----
 *３分間昔話をします
 <div style="font-size:45%; color:#666; font-weight:normal;">（昔のことなので、間違っていたらごめんなさい）</div>
