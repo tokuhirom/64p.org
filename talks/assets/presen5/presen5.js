@@ -171,9 +171,15 @@
             format: function (text) {
                 var lines = text.split(/\n/);
                 var context = [];
+                var en = [];
                 var mode = "p";
                 var pre_max = 0;
                 lines.forEach(function (v) {
+                    // @en 行: 英語字幕。複数行あれば改行でつなぎ、ページ下部にまとめて出す
+                    if (mode !== "pre" && /^@en(\s|$)/.test(v)) {
+                        en.push(Presen.Formatter.Hatena.format_text(v.replace(/^@en\s?/, "")));
+                        return;
+                    }
                     if (/^(\*\s)/.test(v)) {
                         context.push(v.replace(/^\*+/, "").tag("h2"));
                         return;
@@ -212,6 +218,9 @@
                         context.push(Presen.Formatter.Hatena.format_text(v).tag("span") + "<br>");
                     }
                 });
+                if (en.length) {
+                    context.push(en.join("<br>").tag("div", "en"));
+                }
                 var pre_font_size = '' + parseInt(window.innerWidth / pre_max + 10, 10) + "px";
                 return [context.join(""), pre_font_size];
             },

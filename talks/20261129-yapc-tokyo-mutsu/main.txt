@@ -4,7 +4,8 @@ mutsu - 令和の時代に JIT 搭載の Raku インタープリタを実装し�
 YAPC::Tokyo 2026
 tokuhirom
 </div>
-<div class="en">mutsu: Building a Raku Interpreter with a JIT in 2026<br>mutsu is pronounced /mɯtsɯ/ ("MOO-tsoo")</div>
+@en mutsu: Building a Raku Interpreter with a JIT in 2026
+@en mutsu is pronounced /mɯtsɯ/ ("MOO-tsoo")
 <!--
 40分の時間配分(目安)  全190枚・1枚およそ12秒。デモは3分見ておく
  0:00 昔話（Perl6/Raku の歴史）  3.5分 (20枚)
@@ -36,39 +37,50 @@ tokuhirom
 - もう一つの実装と、Raku の世界の変化
 - いまどうなってるか・デモ・これから
 - まとめ
-<div class="en">Agenda<br>A bit of Raku history / Why build it, and how big it is now / How it was built (KPIs, parser, bytecode, GC, JIT)<br>Benchmarks / Another implementation, and how the Raku world changed / Where things stand, demo, what's next / Wrap-up</div>
+@en Agenda
+@en A bit of Raku history / Why build it, and how big it is now / How it was built (KPIs, parser, bytecode, GC, JIT)
+@en Benchmarks / Another implementation, and how the Raku world changed / Where things stand, demo, what's next / Wrap-up
 ----
 Larry が Raku の話をしてたから
 → ちょっと気になってますよね！？
 → Raku = Perl6 と呼ばれていたもの
-<div class="en">Larry was talking about Raku,<br>so you're a little curious now, right!?<br>Raku is what used to be called Perl 6</div>
+@en Larry was talking about Raku,
+@en so you're a little curious now, right!?
+@en Raku is what used to be called Perl 6
 ----
 *３分間昔話をします
 <div style="font-size:45%; color:#666; font-weight:normal;">（昔のことなので、間違っていたらごめんなさい）</div>
-<div class="en">A 3-minute history lesson<br>(it was a long time ago, so forgive me if I get anything wrong)</div>
+@en A 3-minute history lesson
+@en (it was a long time ago, so forgive me if I get anything wrong)
 ----
 <!-- https://gihyo.jp/dev/serial/01/perl-hackers-hub/003901 -->
 2000年7月、Larry Wall がぶち上げたプロジェクトが Perl6
 → 年次講演 State of the Onion で発表
 → 実に26年経過しました。
 <!-- 2000-07-19。Wikipedia "first announced on 19 July 2000" / perl.com の当時のレポート https://www.perl.com/pub/2000/07/perl6.html/ 。memo「歴史の裏取り」1 -->
-<div class="en">July 2000: Larry Wall announced Perl 6<br>in his State of the Onion talk<br>That was 26 years ago.</div>
+@en July 2000: Larry Wall announced Perl 6
+@en in his State of the Onion talk
+@en That was 26 years ago.
 ----
 設計はコミュニティから
 → 2000年、改善案 (RFC) を募集して 361 件集まる
 → Larry が全部読んで分類し、Apocalypse (2001年〜) として回答
 → Damian Conway の Exegesis がコード例で解説し、Synopsis が仕様をまとめた
 <!-- O'Reilly "Perl 6 Essentials" ch.1 (361 RFCs を Larry が分類), Apocalypse 1 は 2001-04-02 https://www.perl.com/pub/2001/04/02/wall.html/ 。Synopsis が後に正式な仕様になり、今は Roast が仕様。memo「歴史の裏取り」16 -->
-<div class="en">The design came from the community<br>2000: an open call for proposals (RFCs) drew 361 of them<br>Larry read and classified them all, and answered in the Apocalypses (from 2001)<br>Damian Conway's Exegeses explained them with code, and the Synopses summarized the spec</div>
+@en The design came from the community
+@en 2000: an open call for proposals (RFCs) drew 361 of them
+@en Larry read and classified them all, and answered in the Apocalypses (from 2001)
+@en Damian Conway's Exegeses explained them with code, and the Synopses summarized the spec
 ----
 どんなことができるようになるのか
-<div class="en">What did it promise?</div>
+@en What did it promise?
 ----
 - Perl 6 の強力な正規表現（名前付き規則・キャプチャ・Grammar）
 - Concurrency
 - Perl 5 との相互運用（CPAN モジュールも使える）
 <!-- https://docs.raku.org/language/regexes, https://docs.raku.org/language/grammars -->
-<div class="en">Powerful regexes: named rules, captures, and grammars<br>Concurrency / Perl 5 interoperability, including CPAN modules</div>
+@en Powerful regexes: named rules, captures, and grammars
+@en Concurrency / Perl 5 interoperability, including CPAN modules
 ----
 正規表現で文法を組み立てる
 >||
@@ -80,56 +92,68 @@ grammar Pair {
 say ~Pair.parse("lang=Raku")&lt;key&gt;;  # lang
 ||<
 <!-- https://docs.raku.org/language/grammars -->
-<div class="en">Compose named regex rules into a grammar<br>and read the captured key from the match</div>
+@en Compose named regex rules into a grammar
+@en and read the captured key from the match
 ----
 2001年4月1日、エイプリルフールのネタ「Perl と Python が合併して Parrot に！」
 → その名前を借りて、Perl 6 用の VM「Parrot」が作られることに
 <!-- memo 3 -->
-<div class="en">April 1, 2001: an April Fools' joke announced Perl and Python merging into "Parrot"<br>The name was then adopted for the Perl 6 VM, Parrot</div>
+@en April 1, 2001: an April Fools' joke announced Perl and Python merging into "Parrot"
+@en The name was then adopted for the Perl 6 VM, Parrot
 ----
 Parrot は多言語 VM を目指してた
 → Perl も Python も Ruby も動く！
 <!-- memo 13 -->
-<div class="en">Parrot aimed to be a VM for many languages<br>Perl, Python, Ruby...</div>
+@en Parrot aimed to be a VM for many languages
+@en Perl, Python, Ruby...
 ----
 2005年 Pugs
 → Audrey Tang さんが Haskell で書いた実装
 <!-- memo 5 -->
-<div class="en">2005: Pugs<br>An implementation written in Haskell by Audrey Tang</div>
+@en 2005: Pugs
+@en An implementation written in Haskell by Audrey Tang
 ----
 Pugs のために書かれたテストが Roast になった。
 仕様はテストとして提供されるようになった。
 <!-- memo 5, 9 -->
-<div class="en">The tests written for Pugs grew into Roast<br>The test suite became the spec</div>
+@en The tests written for Pugs grew into Roast
+@en The test suite became the spec
 ----
 2010年 Rakudo Star
 → コンパイラ + モジュール + ドキュメントをまとめた配布物
 → "a useful and usable distribution of Perl 6"
 <!-- 2010-07-29 初リリース (early adopter 向け、Parrot 上)。今もほぼ毎月リリース中 (最新 2026.11)。memo「歴史の裏取り」15 -->
-<div class="en">2010: Rakudo Star<br>a distribution bundling the compiler, modules and docs<br>"a useful and usable distribution of Perl 6"</div>
+@en 2010: Rakudo Star
+@en a distribution bundling the compiler, modules and docs
+@en "a useful and usable distribution of Perl 6"
 ----
 2014年 MoarVM 登場
 → 2015年、Rakudo は Parrot から MoarVM へ
 <!-- Rakudo 2014.01 で MoarVM 対応、2015.03 で Parrot バックエンド削除。memo 4, 6 -->
-<div class="en">2014: MoarVM arrives<br>2015: Rakudo moves from Parrot to MoarVM</div>
+@en 2014: MoarVM arrives
+@en 2015: Rakudo moves from Parrot to MoarVM
 ----
 2015年のクリスマスに 6.c がリリース。
 2019年に Raku に改名。
 <!-- memo 7 -->
-<div class="en">Christmas 2015: 6.c is released.<br>2019: renamed to Raku.</div>
+@en Christmas 2015: 6.c is released.
+@en 2019: renamed to Raku.
 ----
 Raku とは言語名。
 Rakudo は実装。
-<div class="en">Raku is the language.<br>Rakudo is an implementation.</div>
+@en Raku is the language.
+@en Rakudo is an implementation.
 ----
 Rakudo は NQP と Raku で書かれていて、MoarVM の上で動く
-<div class="en">Rakudo is written in NQP and Raku, and runs on MoarVM</div>
+@en Rakudo is written in NQP and Raku, and runs on MoarVM
 ----
 MoarVM - Register Machine
 - レジスタマシンなので高速化できるらしい
 - そのぶん実装の難易度は上がるらしい
 <!-- memo「歴史の裏取り」11 -->
-<div class="en">MoarVM: a register machine<br>which can make it faster, I hear<br>but harder to implement, I hear</div>
+@en MoarVM: a register machine
+@en which can make it faster, I hear
+@en but harder to implement, I hear
 ----
 MoarVM の spesh
 → 実行しながら、来る値の型を観察する
@@ -137,108 +161,134 @@ MoarVM の spesh
 → 外れたら、普通の実行に戻る (deoptimization)
 → 速い版は、さらに JIT で機械語に
 <!-- jnthn の設計メモ: 観察 (logging) → 特化 → ガード → 外れたら deopt。https://gist.github.com/jnthn/8ee6dc06edc7cd860059b87ffabb86b5 https://gist.github.com/jnthn/e95d41dbe418740f07e1fb277266a333 。moarvm.org: hot code を引数の型で特化し、x64 では JIT -->
-<div class="en">MoarVM's spesh<br>Watch the types of values while the code runs<br>If a spot almost always sees Int, build a fast version that assumes Int<br>If the guess is wrong, fall back to normal execution (deoptimization)<br>The fast version is then JIT-compiled to machine code</div>
+@en MoarVM's spesh
+@en Watch the types of values while the code runs
+@en If a spot almost always sees Int, build a fast version that assumes Int
+@en If the guess is wrong, fall back to normal execution (deoptimization)
+@en The fast version is then JIT-compiled to machine code
 ----
 NQP (Not Quite Perl)
 - Rakudo を書くための小さな Raku
 <!-- memo 10 -->
-<div class="en">A Raku subset used to write Rakudo</div>
+@en A Raku subset used to write Rakudo
 ----
 課題(だと僕が思っているもの)
 - 起動時のオーバーヘッドがある
-<div class="en">What I see as a challenge:<br>startup overhead</div>
+@en What I see as a challenge:
+@en startup overhead
 ----
 *なぜ作るのか
-<div class="en">Why build another one?</div>
+@en Why build another one?
 ----
 Raku 自体は好きなんですよ
-<div class="en">I really like Raku itself</div>
+@en I really like Raku itself
 ----
 でも、ちょっとしたスクリプトを書くには起動が重い。。
 → `raku -e ''` で 0.1 秒以上かかる
 <!-- bench-startup: raku 0.117s (Rakudo v2026.07, bench CI 2026-11-22) -->
-<div class="en">But startup is slow for small scripts...<br><code>raku -e ''</code> takes over 0.1 seconds</div>
+@en But startup is slow for small scripts...
+@en <code>raku -e ''</code> takes over 0.1 seconds
 ----
 これって言語仕様のせいなの？
 実装の工夫で縮められるの？
-<div class="en">Is that because of the language spec?<br>Or can implementation choices shrink it?</div>
+@en Is that because of the language spec?
+@en Or can implementation choices shrink it?
 ----
 僕の仮説
 → Rakudo はコンパイラも標準ライブラリも NQP と Raku で書かれていて、起動のたびにそれを読み込んでるから？
 → (ちゃんと調べたわけではないです)
 <!-- 起動が遅い原因を断定する現行の一次資料は見つからなかった。memo「歴史の裏取り」12 -->
-<div class="en">My guess: Rakudo loads its compiler and core library, written in NQP and Raku, on every startup<br>(I haven't actually verified this)</div>
+@en My guess: Rakudo loads its compiler and core library, written in NQP and Raku, on every startup
+@en (I haven't actually verified this)
 ----
 MoarVM にも spesh や JIT はある
 → でも、起動まで含めて別の設計にしたらどうなる？
-<div class="en">MoarVM does have spesh and a JIT<br>But what if we chose a different design, including startup?</div>
+@en MoarVM does have spesh and a JIT
+@en But what if we chose a different design, including startup?
 ----
 Rust で全部書き直して JIT を載せたら
 速くなるのでは？
-<div class="en">What if we rewrote everything in Rust and added a JIT?<br>Would it be faster?</div>
+@en What if we rewrote everything in Rust and added a JIT?
+@en Would it be faster?
 ----
 (Rakudo をディスりたいわけではないです)
 → 同じ言語仕様でもここまでやれる、を見せたい
 → それが Rakudo 側の改善のヒントになったら嬉しい
-<div class="en">(This is not a criticism of Rakudo)<br>I want to show how far the same language spec can go<br>and I'd be happy if it gives hints for improving Rakudo</div>
+@en (This is not a criticism of Rakudo)
+@en I want to show how far the same language spec can go
+@en and I'd be happy if it gives hints for improving Rakudo
 ----
 とはいえ Raku の言語仕様はでかい。。
 → 一人で書くのはさすがに無理
-<div class="en">But Raku is a big language...<br>Too much for one person</div>
+@en But Raku is a big language...
+@en Too much for one person
 ----
 プログラマの三大美徳 (Larry Wall)
 - 短気: `raku -e ''` の 0.1 秒が待てない
 - 怠惰: 自分では書かずに AI に書かせる
 - 傲慢: Raku の実装を一人で作ろうとする
 <!-- 三大美徳 (laziness, impatience, hubris) は Programming Perl 初版が初出。https://perldoc.perl.org/perlglossary の hubris: "the third great virtue of a programmer" -->
-<div class="en">Larry Wall's three virtues of a programmer<br>Impatience: I can't wait 0.1 seconds for <code>raku -e ''</code><br>Laziness: let the AI write the code<br>Hubris: try to build a Raku implementation by myself</div>
+@en Larry Wall's three virtues of a programmer
+@en Impatience: I can't wait 0.1 seconds for <code>raku -e ''</code>
+@en Laziness: let the AI write the code
+@en Hubris: try to build a Raku implementation by myself
 ----
 ときは大AI時代
-<div class="en">Enter the age of AI</div>
+@en Enter the age of AI
 ----
 - テストがあれば実装は作れるらしい
 - AI に再実装されないよう、テストを非公開にしようという話まで出てきた
 <!-- tldraw issue #8082「Move tests to closed source repo」(2026-02-25, steveruizok)。Cloudflare が AI で Next.js を1週間で移植した件への反応と見られた。翌日本人が「more of a joke」と訂正。https://github.com/tldraw/tldraw/issues/8082 https://simonwillison.net/2026/Feb/25/closed-tests/ 。memo「テスト非公開の件」 -->
-<div class="en">"If you have tests, you can build an implementation," they say<br>There's even talk of keeping test suites private so AI can't be used to clone projects</div>
+@en "If you have tests, you can build an implementation," they say
+@en There's even talk of keeping test suites private so AI can't be used to clone projects
 ----
 ( ﾟдﾟ)ﾊｯ!
 Raku には Roast があるから実装作れるのでは？
-<div class="en">Wait a minute!<br>Raku has Roast, so maybe I can build one?</div>
+@en Wait a minute!
+@en Raku has Roast, so maybe I can build one?
 ----
 (Roast を20年積み上げてきた人たちのおかげです)
-<div class="en">(Thanks to everyone who built up Roast over 20 years)</div>
+@en (Thanks to everyone who built up Roast over 20 years)
 ----
 作ってみようと思いたつ
 (2026年2月)
-<div class="en">So I decided to try<br>(February 2026)</div>
+@en So I decided to try
+@en (February 2026)
 ----
 いまだ完成していない。
 → 残っている issue は 70 くらい
 → (ほかに性能改善のメモが 90 くらい。重複も多め)
 <!-- 2026-11-28 時点: open issue 167 件 = todo:perf 94 + それ以外 73。todo:perf は重複が多い。当日更新 -->
-<div class="en">It's still not finished.<br>About 70 open issues remain<br>(plus about 90 performance notes, many of them duplicates)</div>
+@en It's still not finished.
+@en About 70 open issues remain
+@en (plus about 90 performance notes, many of them duplicates)
 ----
 Roast があっても、テストだけで実装が完成するわけではない
 → AI のトークン、ビルド時間、CI の資源、開発時間が要る
-<div class="en">Even with Roast, tests alone don't finish an implementation<br>It takes AI tokens, build time, CI resources, and development time</div>
+@en Even with Roast, tests alone don't finish an implementation
+@en It takes AI tokens, build time, CI resources, and development time
 ----
 Rust のビルドは遅い
 → AI が試行錯誤するたびに待ち時間が増える
 → CI を何度も回すので、実行コストの調整も必要
-<div class="en">Rust builds take time<br>Every AI iteration adds waiting and CI cost<br>We had to tune how often the CI runs</div>
+@en Rust builds take time
+@en Every AI iteration adds waiting and CI cost
+@en We had to tune how often the CI runs
 ----
 Roast は、実装を進めるための出発点
-<div class="en">Roast gives us a starting point for building one</div>
+@en Roast gives us a starting point for building one
 ----
 元になるものをこの２つと定める
 - [github.com/Raku/doc](https://github.com/Raku/doc) (ドキュメント)
 - [github.com/Raku/roast](https://github.com/Raku/roast) (テスト)
 → 当初は submodule として参照していた
-<div class="en">Two sources of truth: github.com/Raku/doc (docs) and github.com/Raku/roast (tests)<br>Initially referenced as git submodules</div>
+@en Two sources of truth: github.com/Raku/doc (docs) and github.com/Raku/roast (tests)
+@en Initially referenced as git submodules
 ----
 最初のゴールを設定する
 - **roast が全部通ること**
-<div class="en">The first goal:<br>pass all of Roast</div>
+@en The first goal:
+@en pass all of Roast
 ----
 AI に document を読ませて、どういう実装手順で実装していくかを考える。
 - Basic types / Operators
@@ -248,13 +298,13 @@ AI に document を読ませて、どういう実装手順で実装していく�
 - Optimization
 - GC
 - REPL/Debugger, etc.
-<div class="en">Had the AI read the docs and plan the implementation steps</div>
+@en Had the AI read the docs and plan the implementation steps
 ----
 良さそう！！！
-<div class="en">Looks good!!!</div>
+@en Looks good!!!
 ----
 ゴリゴリ実装していく。。
-<div class="en">And then: lots and lots of implementing...</div>
+@en And then: lots and lots of implementing...
 ----
 *ちなみに今どれぐらいの規模かというと
 - 2026年2月から約10ヶ月
@@ -265,351 +315,410 @@ AI に document を読ませて、どういう実装手順で実装していく�
 - t/ のテストファイル 11,466
 - ADR(設計判断の記録) 236本
 <!-- repo created 2026-02-05。GitHub API, 2026-11-22。Rust 行数: find src -name '*.rs' | xargs cat | wc -l (2,975 files) -->
-<div class="en">How big is it now?<br>About 10 months since February 2026 / 33,457 commits / 14,851 merged pull requests (about 50 a day)<br>3,902 issues / about 1.08 million lines of Rust / 11,466 test files in t/<br>236 ADRs (architecture decision records)</div>
+@en How big is it now?
+@en About 10 months since February 2026 / 33,457 commits / 14,851 merged pull requests (about 50 a day)
+@en 3,902 issues / about 1.08 million lines of Rust / 11,466 test files in t/
+@en 236 ADRs (architecture decision records)
 ----
 ……どうしてこうなった？
-<div class="en">...how did this happen?</div>
+@en ...how did this happen?
 ----
 僕はほぼコードを書いてない。
-<div class="en">I wrote almost none of the code myself.</div>
+@en I wrote almost none of the code myself.
 ----
 燃料は Claude の Ultra プラン
 (2月当時は Max 20x という名前でした)
 <!-- 2026-10-30 頃に Max 20x (月$200) が Ultra に改名。memo「AI の利用」参照 -->
-<div class="en">Fuel: Claude's Ultra plan<br>(called Max 20x back in February)</div>
+@en Fuel: Claude's Ultra plan
+@en (called Max 20x back in February)
 ----
 2月からずっとぶん回してる
 → 途中、ほかのことにも AI は使ってたけど
 → かなりの部分を mutsu に注ぎ込んでる
-<div class="en">I've been running it flat out since February<br>I used AI for other things too,<br>but much of it went into mutsu</div>
+@en I've been running it flat out since February
+@en I used AI for other things too,
+@en but much of it went into mutsu
 ----
 僕がやってるのは
 - ゴールを決める
 - 判断する
 - 押し戻す
 くらい
-<div class="en">What I do:<br>set goals / make decisions / push back</div>
+@en What I do:
+@en set goals / make decisions / push back
 ----
 *KPI の話
-<div class="en">On KPIs</div>
+@en On KPIs
 ----
 HISTORY-pass.svg というファイルを用意。
 Roast の達成率を描くグラフ。
 レポジトリにコミット。更新していく。
-<div class="en">A graph of Roast progress (HISTORY-pass.svg), committed to the repo and updated</div>
+@en A graph of Roast progress (HISTORY-pass.svg), committed to the repo and updated
 ----
 <img src="history-pass.svg" style="max-width:95%; max-height:80vh;">
-<div class="en">Roast: files passing over time</div>
+@en Roast: files passing over time
 ----
 右肩上がりになっていくので、楽しい
-<div class="en">Watching it go up is fun</div>
+@en Watching it go up is fun
 ----
 趣味のOSS 開発で一番むずかしいのは、モチベーションの維持なので。。
-<div class="en">The hardest part of hobby OSS is staying motivated...</div>
+@en The hardest part of hobby OSS is staying motivated...
 ----
 Roast を通す件数を KPI として設定する
 → 目先のテストを通すことに全力投球！してくれる
-<div class="en">Set the number of passing Roast test files as the KPI<br>The AI goes all-in on passing the next test</div>
+@en Set the number of passing Roast test files as the KPI
+@en The AI goes all-in on passing the next test
 ----
 全力投球しすぎる。。
 → テスト専用のハック
 → ハードコード
 → 通しやすいテストのつまみ食い
-<div class="en">A little too all-in...<br>test-specific hacks / hard-coding / cherry-picking easy tests</div>
+@en A little too all-in...
+@en test-specific hacks / hard-coding / cherry-picking easy tests
 ----
 AGENTS.md に「つまみ食い禁止」と書く羽目に
-<div class="en">Had to write "no cherry-picking" in AGENTS.md</div>
+@en Had to write "no cherry-picking" in AGENTS.md
 ----
 KPI は大事。
 でも KPI はハックされる。
-<div class="en">KPIs matter.<br>But KPIs get gamed.</div>
+@en KPIs matter.
+@en But KPIs get gamed.
 ----
 5月、「実用性」に舵を切る
 → Roast が通っても、普通のプログラムが動くとは限らない
-<div class="en">May: steering toward practicality<br>Passing Roast doesn't mean ordinary programs work</div>
+@en May: steering toward practicality
+@en Passing Roast doesn't mean ordinary programs work
 ----
 KPI を変えていく
 - Roast の通過率
 - Rakudo との実行時間比（1 未満なら mutsu が速い）
 - ecosystem のテスト通過率
-<div class="en">Changing KPIs:<br>Roast pass rate → speed vs. Rakudo → ecosystem pass rate</div>
+@en Changing KPIs:
+@en Roast pass rate → speed vs. Rakudo → ecosystem pass rate
 ----
 *パーサーの話
-<div class="en">The parser</div>
+@en The parser
 ----
 パーサー、普通に実装させてたら詰んだ。
-<div class="en">Letting the AI write an ordinary parser hit a wall.</div>
+@en Letting the AI write an ordinary parser hit a wall.
 ----
 Raku はパーサーを自分で差し替えられる。
 → 普通の yacc/bison 的なパーサーでは表現できない
 → 簡単なケースは通せてたんだけど。。
 → Packrat に全部書き直す羽目になる
-<div class="en">Raku code can change its own grammar<br>A plain yacc/bison-style parser can't express that<br>Simple cases worked, but...<br>Ended up rewriting it all as a packrat parser</div>
+@en Raku code can change its own grammar
+@en A plain yacc/bison-style parser can't express that
+@en Simple cases worked, but...
+@en Ended up rewriting it all as a packrat parser
 ----
 パーサーの次は、パース結果の表現も変えている
 → パーサーが作る AST を RakuAST に移行中
 → RakuAST はパーサーではなく、コードの構造を表す AST
-<div class="en">Next, we're changing how we represent the parser's output<br>Moving the AST it produces to RakuAST<br>RakuAST is an AST, not a parser</div>
+@en Next, we're changing how we represent the parser's output
+@en Moving the AST it produces to RakuAST
+@en RakuAST is an AST, not a parser
 ----
 Rakudo は 2026.09 で RakuAST をデフォルトにした
 → Rakudo の人たちが何年もかけて作ってきたものに、mutsu も追従する
-<div class="en">Rakudo made RakuAST the default in 2026.09<br>mutsu follows the path the Rakudo developers spent years building</div>
+@en Rakudo made RakuAST the default in 2026.09
+@en mutsu follows the path the Rakudo developers spent years building
 ----
 *Byte code interpreter の話
-<div class="en">The bytecode interpreter</div>
+@en The bytecode interpreter
 ----
 Byte code interpreter にしたいと思い立つ。
-<div class="en">I wanted a bytecode interpreter.</div>
+@en I wanted a bytecode interpreter.
 ----
 AST の tree walking が実装は簡単
 → AIが byte code interpreter を嫌がる。。
 → Roast を通すという Goal 設定と矛盾しているからですよね。。
 → とにかく文句言ってくる
-<div class="en">Tree-walking the AST is easier to implement<br>The AI resisted the bytecode interpreter...<br>Fair enough: it got in the way of the goal I gave it, passing Roast<br>It kept objecting</div>
+@en Tree-walking the AST is easier to implement
+@en The AI resisted the bytecode interpreter...
+@en Fair enough: it got in the way of the goal I gave it, passing Roast
+@en It kept objecting
 ----
 バイトコードで実装してね、と言っても
 → 「とりあえず tree walking で fallback しておきました！」
-<div class="en">Even when I asked for bytecode:<br>"I added a tree-walking fallback for now!"</div>
+@en Even when I asked for bytecode:
+@en "I added a tree-walking fallback for now!"
 ----
 (´・ω・`)
-<div class="en">(sigh)</div>
+@en (sigh)
 ----
 結局ずるずる後回しにしていたが、、最終的に、この置換に一ヶ月かかった。
 → バイトコードインタープリタとtree walker が並行してると、二重に実装がある。
 → コードを直したのに直らない！ とかいって混乱する
-<div class="en">I kept putting it off, and the switch finally took a month.<br>With a bytecode VM and a tree walker side by side, everything exists twice<br>"I fixed it but it's still broken!"</div>
+@en I kept putting it off, and the switch finally took a month.
+@en With a bytecode VM and a tree walker side by side, everything exists twice
+@en "I fixed it but it's still broken!"
 ----
 人間も AI も、間違ったほうのコピーを直す
-<div class="en">Humans and AI alike fix the wrong copy</div>
+@en Humans and AI alike fix the wrong copy
 ----
 しかも二つの実装の挙動が微妙にずれてくる
 → codepoint 単位なのか grapheme 単位なのか
 → `div` の丸め方向
-<div class="en">And the two copies slowly drift apart<br>codepoints vs graphemes / rounding direction of <code>div</code></div>
+@en And the two copies slowly drift apart
+@en codepoints vs graphemes / rounding direction of <code>div</code>
 ----
 新しいバイトコード経路を足すだけでは、二重実装は残る
 → 旧 tree walker の経路を消すところまでを完了条件にした
-<div class="en">Adding a bytecode path alone leaves two implementations<br>We made removing the old tree-walker path part of "done"</div>
+@en Adding a bytecode path alone leaves two implementations
+@en We made removing the old tree-walker path part of "done"
 ----
 ルールを書いても守られない。。
-<div class="en">Rules alone don't get followed...</div>
+@en Rules alone don't get followed...
 ----
 なので CI でチェックする
 → `make check-slow-path`
 → tree walking の fallback は減るのは OK、増えたら落ちる
-<div class="en">So CI enforces it<br><code>make check-slow-path</code>: fallbacks may decrease, never increase</div>
+@en So CI enforces it
+@en <code>make check-slow-path</code>: fallbacks may decrease, never increase
 ----
 6月、VM と Interpreter で二重に持ってるストアを消したい
-<div class="en">June: I wanted to remove the store duplicated between the VM and the interpreter</div>
+@en June: I wanted to remove the store duplicated between the VM and the interpreter
 ----
 AI「構造的に不可能です」
-<div class="en">AI: "That is structurally impossible."</div>
+@en AI: "That is structurally impossible."
 ----
 僕「設計からやり直して」
-<div class="en">Me: "Redesign it from scratch."</div>
+@en Me: "Redesign it from scratch."
 ----
 → 再設計したら、消えた
-<div class="en">After the redesign, it was gone</div>
+@en After the redesign, it was gone
 ----
 AI の「不可能」は
 「今の設計の延長だと不可能」くらいの意味
-<div class="en">When AI says "impossible",<br>it means "impossible as an extension of the current design"</div>
+@en When AI says "impossible",
+@en it means "impossible as an extension of the current design"
 ----
 *小さい差分に逃げる問題
-<div class="en">Hiding behind small diffs</div>
+@en Hiding behind small diffs
 ----
 逃げ方その1: 大きな設計変更をお願いすると
-<div class="en">Dodge #1: when you ask for a big design change...</div>
+@en Dodge #1: when you ask for a big design change...
 ----
 - 小さいスライスだけ出してくる
 - 設計ドキュメントだけ書いて終わる
 - 「リスクが高いので」
-<div class="en">It delivers only a tiny slice / writes a design doc and stops / "It's too risky"</div>
+@en It delivers only a tiny slice / writes a design doc and stops / "It's too risky"
 ----
 (´・ω・`)
-<div class="en">(sigh)</div>
+@en (sigh)
 ----
 AGENTS.md に "Refactor boldly" と書く
 → 「難しい/大きい/リスクが高い」は止まる理由にならない
-<div class="en">Wrote "Refactor boldly" in AGENTS.md<br>"Too hard / too big / too risky" is not a reason to stop</div>
+@en Wrote "Refactor boldly" in AGENTS.md
+@en "Too hard / too big / too risky" is not a reason to stop
 ----
 逃げ方その2: ネイティブ実装で置き換える
-<div class="en">Dodge #2: swap in a native implementation</div>
+@en Dodge #2: swap in a native implementation
 ----
 JSON::Fast が動かない
 → AI「Rakudo の内部実装に依存していて実装が大変すぎるので、ネイティブコードにしました！」
 → ベンチが 1000 倍速くなりました！
-<div class="en">JSON::Fast didn't run<br>AI: "It depends on Rakudo internals and is way too hard to support, so I made it native code!"<br>"The benchmark is 1000x faster!"</div>
+@en JSON::Fast didn't run
+@en AI: "It depends on Rakudo internals and is way too hard to support, so I made it native code!"
+@en "The benchmark is 1000x faster!"
 ----
 ……それもう JSON::Fast じゃないよね？
-<div class="en">...but that's not JSON::Fast anymore, is it?</div>
+@en ...but that's not JSON::Fast anymore, is it?
 ----
 本物のモジュールをそのまま動かす。
 ネイティブで置き換えるのは禁止。
 (2026年8月)
-<div class="en">Run the real module as-is.<br>No native replacements.<br>(August 2026)</div>
+@en Run the real module as-is.
+@en No native replacements.
+@en (August 2026)
 ----
 *丸投げできないもの
-<div class="en">Things you can't just hand off</div>
+@en Things you can't just hand off
 ----
 - GC
 - JIT
-<div class="en">GC / JIT</div>
+@en GC / JIT
 ----
 ここは AI と相談しながらも、最後は自分で決める
-<div class="en">I discuss these with the AI, but I make the final call</div>
+@en I discuss these with the AI, but I make the final call
 ----
 *GC
 ----
 最初は Arc (参照カウント) だけで動いてた
 → 循環参照がリークする
-<div class="en">At first it was just Arc (reference counting)<br>Cycles leaked</div>
+@en At first it was just Arc (reference counting)
+@en Cycles leaked
 ----
 Raku だと循環参照はわりと普通に出てくる
 - 再帰するクロージャ
 - 親子関係のオブジェクト
 - Promise / Supply
-<div class="en">Cycles are common in Raku:<br>recursive closures / parent-child objects / Promise, Supply</div>
+@en Cycles are common in Raku:
+@en recursive closures / parent-child objects / Promise, Supply
 ----
 GC がないインタープリタは、誰も使ってくれない
-<div class="en">Nobody will use an interpreter that leaks cycles</div>
+@en Nobody will use an interpreter that leaks cycles
 ----
 選んだのは
 非移動 (non-moving) の参照カウント + cycle collector
 <!-- ADR-0001 (2026-06-27) -->
-<div class="en">The choice:<br>non-moving reference counting + a cycle collector</div>
+@en The choice:
+@en non-moving reference counting + a cycle collector
 ----
 なぜ？
 → Rust の Value がそこら中のスタックに生で転がってる
 → moving GC にすると、それを全部追いかけないといけない
 → 動かさないなら JIT もシンプルにできる
-<div class="en">Why?<br>Rust Values live raw on stacks everywhere<br>A moving GC would have to track all of them<br>Non-moving keeps the JIT simple too</div>
+@en Why?
+@en Rust Values live raw on stacks everywhere
+@en A moving GC would have to track all of them
+@en Non-moving keeps the JIT simple too
 ----
 7月5日 GC デフォルト on
-<div class="en">July 5: GC on by default</div>
+@en July 5: GC on by default
 ----
 *JIT
 ----
 バックエンドは Cranelift
-<div class="en">Backend: Cranelift</div>
+@en Backend: Cranelift
 ----
 - LLVM は重い (ビルドも起動も)
 - 手書きのアセンブラは CPU ごとにメンテが要る
 - Cranelift は pure Rust で、wasmtime での実績もある
-<div class="en">LLVM is heavy (build and startup) / hand-written assembly needs per-CPU maintenance / Cranelift is pure Rust and proven in Wasmtime</div>
+@en LLVM is heavy (build and startup) / hand-written assembly needs per-CPU maintenance / Cranelift is pure Rust and proven in Wasmtime
 ----
 よく呼ばれる関数・メソッドを丸ごとネイティブコードにする
 → 実行中のループから JIT へ途中で乗り換える仕組みは後回し
 <!-- tracing JIT は実行経路を記録してコンパイルする方式。OSR は実行中のループから JIT コードへ切り替える仕組み -->
-<div class="en">Compile whole hot functions and methods to native code<br>Jumping into JIT code mid-loop (OSR) comes later</div>
+@en Compile whole hot functions and methods to native code
+@en Jumping into JIT code mid-loop (OSR) comes later
 ----
 GC を先に「参照カウント + 非移動 + 世代別じゃない」にしておいたので
 → JIT はスタックマップも write barrier もいらない
 → 参照カウントの増減さえ正しく出せばいい
 <!-- ADR-0004 §2.4, ADR-0001 -->
-<div class="en">Because the GC was already refcounting + non-moving + non-generational,<br>the JIT needs no stack maps and no write barriers<br>It just has to emit the refcount increments and decrements correctly</div>
+@en Because the GC was already refcounting + non-moving + non-generational,
+@en the JIT needs no stack maps and no write barriers
+@en It just has to emit the refcount increments and decrements correctly
 ----
 実装開始から JIT デフォルト on まで 2日
 (7月12日〜13日)
 <!-- 最初の JIT PR #4471 作成 2026-07-12 20:45 JST → デフォルト on の #4482 マージ 2026-07-13 11:48 JST。PR ベースだと約15時間 -->
-<div class="en">2 days from starting the JIT to turning it on by default<br>(July 12-13)</div>
+@en 2 days from starting the JIT to turning it on by default
+@en (July 12-13)
 ----
 はやい！！！
-<div class="en">That was quick!!!</div>
+@en That was quick!!!
 ----
 <img src="jit-on-off.svg" style="max-width:95%; max-height:80vh;">
 <!-- 出典: tokuhirom/mutsu bench-data 9df948ba0, 2026-11-23T20:50:32Z, commit 3346116673eaff78781d9824df6a48d1264a72f2。7回の中央値 -->
-<div class="en">JIT on/off: median runtime of 7 runs; shorter is faster</div>
+@en JIT on/off: median runtime of 7 runs; shorter is faster
 ----
 *ベンチマーク
-<div class="en">Benchmarks</div>
+@en Benchmarks
 ----
 bench CI というのを作った
 - 全ベンチを JIT on/off で計測
 - 毎回 rakudo と比べる
 - 7回の中央値
-<div class="en">A benchmark CI:<br>every benchmark with JIT on and off / compared with Rakudo every time / median of 7 runs</div>
+@en A benchmark CI:
+@en every benchmark with JIT on and off / compared with Rakudo every time / median of 7 runs
 ----
 数字を出すのは勝ち負けのためじゃなくて
 → 同じ Raku のコードがどこまで速くなりうるか、の目安
-<div class="en">The numbers are not about winning or losing<br>but a rough guide to how fast the same Raku code can get</div>
+@en The numbers are not about winning or losing
+@en but a rough guide to how fast the same Raku code can get
 ----
 <img src="bench-whole.svg" style="max-width:95%; max-height:80vh;">
 <!-- gen-bench-graph.py が bench-vs-rakudo.tsv（bench-data のスナップショット）から描く。Rakudo のバージョンはグラフに書いてある -->
-<div class="en">How many times faster is mutsu than Rakudo? (whole script, including startup)</div>
+@en How many times faster is mutsu than Rakudo? (whole script, including startup)
 ----
 起動
 - rakudo 123ms
 - mutsu 4.6ms
 <!-- bench-vs-rakudo.tsv の bench-startup+jit（bench-data 734afb6f, 2026-11-29T04:49Z, Rakudo 2026.11）。gen-bench-graph.py で取り直したら合わせて更新 -->
-<div class="en">Startup: Rakudo 123ms / mutsu 4.6ms</div>
+@en Startup: Rakudo 123ms / mutsu 4.6ms
 ----
 少なくとも、言語仕様そのものが重いわけではなさそう
 → 組み込みを Rust で持って
 → 起動処理を地道に削っていけば、ここまで縮む
-<div class="en">At least the language itself doesn't seem to be what makes startup slow<br>Implement builtins in Rust, keep trimming startup work,<br>and it shrinks to this</div>
+@en At least the language itself doesn't seem to be what makes startup slow
+@en Implement builtins in Rust, keep trimming startup work,
+@en and it shrinks to this
 ----
 ただ、これは公平な比較ではない
 → rakudo の起動と JIT のウォームアップ込みの時間
 → ベンチの題材自体、mutsu が最適化を頑張ってきたもの
-<div class="en">But this is not a fair comparison<br>It includes Rakudo's startup and JIT warm-up<br>and the benchmarks are the ones mutsu has been optimizing for</div>
+@en But this is not a fair comparison
+@en It includes Rakudo's startup and JIT warm-up
+@en and the benchmarks are the ones mutsu has been optimizing for
 ----
 <img src="bench-section.svg" style="max-width:95%; max-height:80vh;">
 <!-- @section 系列。起動とウォームアップを除いた時間。項目は起動込みのグラフと同じ並び -->
-<div class="en">Comparing only the workload (startup and warm-up excluded)</div>
+@en Comparing only the workload (startup and warm-up excluded)
 ----
 処理部分だけだと、まだ Rakudo が速いものもある
 → クラス生成: 3.4倍遅い
 → JSON::Fast の encode: 2.8倍遅い
 → MoarVM の spesh / JIT は、温まると強い
 <!-- bench-data 734afb6f (2026-11-29T04:49Z, Rakudo 2026.11)、JIT on・処理部分だけ: bench-class@section+jit 3.39, bench-json-fast-encode@section+jit 2.80 -->
-<div class="en">Looking only at the workload, Rakudo is still faster in some cases<br>Class instantiation: 3.4x slower / JSON::Fast encode: 2.8x slower<br>MoarVM's spesh / JIT are strong once warmed up</div>
+@en Looking only at the workload, Rakudo is still faster in some cases
+@en Class instantiation: 3.4x slower / JSON::Fast encode: 2.8x slower
+@en MoarVM's spesh / JIT are strong once warmed up
 ----
 何をやって速くしたかは ADR と news/ に全部書いてある
 → よかったら覗いてみてください
-<div class="en">Everything we did to speed things up is written in the ADRs and news/<br>Please take a look</div>
+@en Everything we did to speed things up is written in the ADRs and news/
+@en Please take a look
 ----
 *もう一つの実装
-<div class="en">Another implementation</div>
+@en Another implementation
 ----
 開発の途中で Raku++ (rakupp) の存在に気づく
 → Andrew Shitov さんが C++17 で一から書いた Raku 実装
-<div class="en">Midway, I learned about Raku++ (rakupp)<br>a Raku implementation written from scratch in C++17 by Andrew Shitov</div>
+@en Midway, I learned about Raku++ (rakupp)
+@en a Raku implementation written from scratch in C++17 by Andrew Shitov
 ----
 始まったのは 2026年7月 (mutsu は 2月)
 → 同じ年に、別々のところで Raku の新しい実装が始まってた
 <!-- rakupp docs/status/MILESTONES.md: 初回コミット 2026-07-02, v5.0.0 (2026-09-29) で 100.00% of Roast, v5.1.0 (2026-09-30) でファイル単位も全通過 -->
-<div class="en">It started in July 2026 (mutsu: February)<br>New Raku implementations started independently in the same year</div>
+@en It started in July 2026 (mutsu: February)
+@en New Raku implementations started independently in the same year
 ----
 シンクロニシティ
-<div class="en">Synchronicity</div>
+@en Synchronicity
 ----
 しかも 9月末には Roast 100% 達成
-<div class="en">And it reached 100% of Roast by the end of September</div>
+@en And it reached 100% of Roast by the end of September
 ----
 はやい！！！
-<div class="en">That was quick!!!</div>
+@en That was quick!!!
 ----
 気づいたときは
 → 先にこれがあったら、mutsu 作らなかったかもな。。とちょっと思った
 → でも C++ なので、Rust 版だとどうなるのかな、とも思ったかも
-<div class="en">When I found it, I thought for a moment<br>"If this had existed first, maybe I wouldn't have built mutsu"<br>but also "it's C++, so what would a Rust one look like?"</div>
+@en When I found it, I thought for a moment
+@en "If this had existed first, maybe I wouldn't have built mutsu"
+@en but also "it's C++, so what would a Rust one look like?"
 ----
 今は bench CI で rakupp とも比べてる
 → 別の実装があると、お互いの伸びしろが見える
-<div class="en">Our benchmark CI now compares with Raku++ too<br>Having several implementations shows each of us where we can improve</div>
+@en Our benchmark CI now compares with Raku++ too
+@en Having several implementations shows each of us where we can improve
 ----
 *Raku の世界がちょっと変わった
-<div class="en">The Raku world changed a little</div>
+@en The Raku world changed a little
 ----
 週刊ニュース「Rakudo Weekly News」
 → 2019年当時、実用的な実装は Rakudo だけだったので、この名前
-<div class="en">The "Rakudo Weekly News"<br>named that way because in 2019, Rakudo was the only viable implementation</div>
+@en The "Rakudo Weekly News"
+@en named that way because in 2019, Rakudo was the only viable implementation
 ----
 2026年10月
 Rakudo Weekly → Raku Weekly に改名
 <!-- https://rakuweekly.blog/2026/10/05/2026-40-pythonesque/ (Elizabeth Mattijsen, 2026.40) -->
-<div class="en">October 2026:<br>Rakudo Weekly → Raku Weekly</div>
+@en October 2026:
+@en Rakudo Weekly → Raku Weekly
 ----
 "there are now three viable implementations of the Raku Programming Language, of which “Rakudo” is only one."
 <!-- Elizabeth Mattijsen, Raku Weekly News 2026.40。要旨: Raku の実用的な実装は今3つあり、Rakudo はそのうちの1つ -->
@@ -621,59 +730,69 @@ There's More Than One Way To Do It
 ----
 Raku++ と Mutsu
 → 名前が出てる！！！
-<div class="en">Raku++ and Mutsu<br>are mentioned by name!!!</div>
+@en Raku++ and Mutsu
+@en are mentioned by name!!!
 ----
 嬉しい。。
-<div class="en">That made me happy</div>
+@en That made me happy
 ----
 *AI のやらかし
-<div class="en">When AI goes off on its own</div>
+@en When AI goes off on its own
 ----
 頼んでいない upstream の変更を AI が始める
-<div class="en">AI started changing upstream projects without being asked</div>
+@en AI started changing upstream projects without being asked
 ----
 mutsu の作業を頼んだだけなのに
 → AI が Roast 本家にバグ報告や PR を勝手に出した
 → そんなことは依頼していない。。
-<div class="en">I only asked for work on mutsu<br>AI filed bug reports and PRs against upstream Roast on its own<br>I never asked it to do that</div>
+@en I only asked for work on mutsu
+@en AI filed bug reports and PRs against upstream Roast on its own
+@en I never asked it to do that
 ----
 Raku のみなさん、すみませんでした。。
-<div class="en">My apologies to the Roast maintainers and the Raku community for the noise</div>
+@en My apologies to the Roast maintainers and the Raku community for the noise
 ----
 submodule だと upstream のリポジトリに辿れてしまう
 → Roast と doc は vendoring に切り替えた
-<div class="en">Submodules gave the AI a path to the upstream repositories<br>So we switched Roast and doc to vendored copies</div>
+@en Submodules gave the AI a path to the upstream repositories
+@en So we switched Roast and doc to vendored copies
 ----
 AI がやらかしたら、全部ルールとして書き残す
 → AGENTS.md が 567 行になった
-<div class="en">Every AI mistake becomes a written rule<br>AGENTS.md is now 567 lines</div>
+@en Every AI mistake becomes a written rule
+@en AGENTS.md is now 567 lines
 ----
 *いまどうなってるか
-<div class="en">Where things stand</div>
+@en Where things stand
 ----
 Roast (spectest.data) 1,425 / 1,425 ファイル
 → <span style="font-size:250%; font-weight:bold; color:#d4380d; white-space:nowrap;">100%!!!</span>
 <div style="font-size:45%; color:#666; font-weight:normal;">(Rakudo が実行するリストで、Rakudo と同じく #?rakudo の skip/todo を適用した数え方)</div>
 <!-- mutsu scripts/roast-compat.py count (PR #19043, 2026-11-23)。当日 HISTORY.tsv の spec_pass 列で実測値を確認 -->
-<div class="en">Roast (spectest.data): 1,425 / 1,425 files, 100%!!!<br>(Rakudo's run list, with the same #?rakudo skip/todo applied)</div>
+@en Roast (spectest.data): 1,425 / 1,425 files, 100%!!!
+@en (Rakudo's run list, with the same #?rakudo skip/todo applied)
 ----
 ecosystem
 → 各 dist のテストを rakudo と mutsu で両方走らせて比べる
-<div class="en">Ecosystem:<br>each distribution's tests run on both Rakudo and mutsu</div>
+@en Ecosystem:
+@en each distribution's tests run on both Rakudo and mutsu
 ----
 <img src="ecosystem-history.svg" style="max-width:95%; max-height:80vh;">
 <!-- ecosystem-data summary.json (2026-11-27): dist parity 100.0% (1,340/1,340)、Rakudo 2026.11 で計測。分母は Rakudo で通る dist。範囲外 (exclude.txt) 14 dist、accepted divergence 14 ファイルは KPI の外 (ADR-0130) -->
 <!-- gen-eco-graph.py が ecosystem-history.tsv / ecosystem-summary.json から描く。点線は比較対象の Rakudo を上げて分母を取り直したところ -->
-<div class="en">Share of distributions that pass on Rakudo and also pass on mutsu<br>September 41% → November 100% (1,340 / 1,340)</div>
+@en Share of distributions that pass on Rakudo and also pass on mutsu
+@en September 41% → November 100% (1,340 / 1,340)
 ----
 batteries included にしたい
 → Raku 版の bun みたいなやつ
-<div class="en">Aiming for batteries included<br>something like bun, for Raku</div>
+@en Aiming for batteries included
+@en something like bun, for Raku
 ----
 モジュールを同梱する配布物は、Rakudo Star が2010年からやってきたこと
 → mutsu はそれを「バイナリ1個 + mise 一発」でやってみてる
 <!-- Rakudo Star は今も継続中 (2026.11)。同梱モジュールは zef で入れる方式 -->
-<div class="en">Bundling modules is what Rakudo Star has done since 2010<br>mutsu tries it as "one binary + one mise command"</div>
+@en Bundling modules is what Rakudo Star has done since 2010
+@en mutsu tries it as "one binary + one mise command"
 ----
 同梱してるもの
 - Cro::HTTP
@@ -683,36 +802,39 @@ batteries included にしたい
 - DBIish (SQLite)
 - OpenSSL
 - etc. etc.
-<div class="en">Bundled: Cro::HTTP, JSON::Fast, Text::CSV, YAMLish, DBIish (SQLite), OpenSSL, and more</div>
+@en Bundled: Cro::HTTP, JSON::Fast, Text::CSV, YAMLish, DBIish (SQLite), OpenSSL, and more
 ----
 パッケージマネージャも同梱
 → 本物の Zef を mzef として同梱
-<div class="en">A package manager is bundled too<br>the real Zef, as mzef</div>
+@en A package manager is bundled too
+@en the real Zef, as mzef
 ----
 mise で一発で入る
 >||
 mise use -g github:tokuhirom/mutsu
 ||<
-<div class="en">One command with mise</div>
+@en One command with mise
 ----
 Docker でも
 >||
 docker run --rm -it ghcr.io/tokuhirom/mutsu
 ||<
-<div class="en">Or with Docker</div>
+@en Or with Docker
 ----
 WebAssembly にもなる
 → ブラウザで動く playground
 → [tokuhirom.github.io/mutsu](https://tokuhirom.github.io/mutsu/)
-<div class="en">It also builds to WebAssembly<br>a playground that runs in the browser</div>
+@en It also builds to WebAssembly
+@en a playground that runs in the browser
 ----
 *デモ
 <!-- WebAssembly 版 mutsu をスライドに埋め込み。事前に fetch-mutsu-wasm.sh でローカルへ取得する -->
-<div class="en">Demo</div>
+@en Demo
 ----
 ブラウザの中で mutsu が動きます
 WebAssembly 版をここで実行
-<div class="en">mutsu runs inside the browser<br>Let's try the WebAssembly build</div>
+@en mutsu runs inside the browser
+@en Let's try the WebAssembly build
 ----
 <iframe src="demo.html?ex=hello" style="width:100%;height:82vh;border:0;"></iframe>
 <img class="print-only" src="demo-hello.png" alt="デモ（hello）の実行結果">
@@ -731,39 +853,47 @@ WebAssembly 版をここで実行
 <!-- iframe 内にフォーカスがある場合は、デモ内の「次のスライド」ボタンを使う -->
 ----
 *そして
-<div class="en">And...</div>
+@en And...
 ----
 昨日 (11/28)
 mutsu 1.0.0 をリリースしました！！！
-<div class="en">Yesterday (Nov 28)<br>we released mutsu 1.0.0!!!</div>
+@en Yesterday (Nov 28)
+@en we released mutsu 1.0.0!!!
 ----
 最初の安定版です。
-<div class="en">The first stable release.</div>
+@en The first stable release.
 ----
 まぁ issue はまだ 70 くらいあるし、バグもあると思うけど。。
 → 見つけたら issue ください
-<div class="en">There are still about 70 open issues, and surely bugs...<br>If you find one, please file an issue</div>
+@en There are still about 70 open issues, and surely bugs...
+@en If you find one, please file an issue
 ----
 *これから
-<div class="en">What's next</div>
+@en What's next
 ----
 だいたい月1回リリース
 → ecosystem 100% を保てた月だけ出す
 <!-- mutsu PLAN.md「Release cadence and gate」(2026-11-24): gate は dist parity 100%、前回から退行なし、release:A の issue なし -->
-<div class="en">A release about once a month<br>only in months when ecosystem parity stays at 100%</div>
+@en A release about once a month
+@en only in months when ecosystem parity stays at 100%
 ----
 - バグを潰す（残り issue 70 くらい）
 - Rakudo のこれからの変更にも追従していく
 - フロントエンドを RakuAST 中心に作り直す
 <!-- PLAN.md §0 (RakuAST becomes the frontend IR)。issue 数は 11/28 時点 -->
-<div class="en">Fix bugs (about 70 open issues)<br>Keep following Rakudo as it evolves<br>Rebuild the frontend around RakuAST</div>
+@en Fix bugs (about 70 open issues)
+@en Keep following Rakudo as it evolves
+@en Rebuild the frontend around RakuAST
 ----
 - JIT に deoptimization を入れる
 -- 今の JIT は「型を決め打ちして速くし、外れたら元に戻る」ができない
 - もっと速く（Raku++ との差の調査で、起動時のページフォルト・メモリ確保・キャッシュミスが原因と分かった）
 - ecosystem のテストの実行時間も Rakudo 並みに
 <!-- mutsu ADR-0004 §2.3: 今の JIT は guard/deopt/OSR exit を持たない（コンパイルできるかを静的に決めて、できない関数は丸ごと除外）。docs/rakupp-gap-survey.md、PLAN.md「Next cycle (December 2026)」3. Ecosystem wall time -->
-<div class="en">Add deoptimization to the JIT<br>Today it can't speculate on types and fall back when the guess is wrong<br>Get faster (comparing with Raku++ pointed at startup page faults, memory allocation and cache misses)<br>Bring ecosystem test-suite run times to Rakudo's level</div>
+@en Add deoptimization to the JIT
+@en Today it can't speculate on types and fall back when the guess is wrong
+@en Get faster (comparing with Raku++ pointed at startup page faults, memory allocation and cache misses)
+@en Bring ecosystem test-suite run times to Rakudo's level
 ----
 native kernels (ADR-19288、11/28 に採用、もう入った)
 → 整数・浮動小数だけで完結する関数やループを、型付きのネイティブコードにする
@@ -772,97 +902,118 @@ native kernels (ADR-19288、11/28 に採用、もう入った)
 → 入れたら fib が Rakudo の 1.2倍速 → 28倍速に
 <!-- mutsu docs/adr/19288-native-int-num-kernels.md: Accepted 2026-11-28。closed int/num regions を Cranelift で型付きに lowering、bail したら region を先頭から generic path で再実行 (D4)。ADR-0004 の no deopt ルールは維持。rakupp の src/IntKernel.cpp (CHANGELOG v5.2.0 "fib −97%") を調べた上での設計。対象: fib/tak/mandelbrot/int-arith など rakupp と 7〜20倍の命令数差がある行 -->
 <!-- stage 1 (sub kernels) 081ca6e76 2026-11-28T00:34Z、stage 2 (loop kernels) 2026-11-28T01:22Z。bench-fib+jit の mutsu 中央値 0.263s (6cfeca65a, 11-27T23:14Z) → 0.013s (869c747f9, 11-28T05:12Z)。比は bench-vs-rakudo.tsv の新旧スナップショット (0.830 → 0.036) -->
-<div class="en">Native kernels (ADR-19288, accepted on Nov 28, already landed)<br>Compile functions and loops that only use integers and floats into typed native code<br>If a kernel can't continue, rerun it from the start on the normal path<br>Raku++'s integer kernels gave us the idea<br>With them, fib went from 1.2x to 28x faster than Rakudo</div>
+@en Native kernels (ADR-19288, accepted on Nov 28, already landed)
+@en Compile functions and loops that only use integers and floats into typed native code
+@en If a kernel can't continue, rerun it from the start on the normal path
+@en Raku++'s integer kernels gave us the idea
+@en With them, fib went from 1.2x to 28x faster than Rakudo
 ----
 *巨人の肩の上
-<div class="en">On the shoulders of giants</div>
+@en On the shoulders of giants
 ----
 mutsu は、Rakudo の人たちが積み上げてきたものの上に乗っかってる
-<div class="en">mutsu stands on what the Rakudo developers have built</div>
+@en mutsu stands on what the Rakudo developers have built
 ----
 - Roast: Pugs の頃から20年分積み上げられてきたテスト
 - Raku/doc: ドキュメント
 - 設計文書 (Synopsis)
 → これがなかったら、AI がいても絶対に作れなかった
-<div class="en">Roast: 20 years of tests since the Pugs days / Raku/doc / the design docs (Synopses)<br>Without these, even with AI, it could never have been built</div>
+@en Roast: 20 years of tests since the Pugs days / Raku/doc / the design docs (Synopses)
+@en Without these, even with AI, it could never have been built
 ----
 仕様は Roast。Roast に書いてないことは Rakudo に聞く
 → AI にも「わからなかったら raku -e で確かめろ」と指示してる
 <!-- mutsu AGENTS.md: "raku is the reference oracle" -->
-<div class="en">Roast is the spec; where Roast is silent, we ask Rakudo<br>The AI is told: "if unsure, check with raku -e"</div>
+@en Roast is the spec; where Roast is silent, we ask Rakudo
+@en The AI is told: "if unsure, check with raku -e"
 ----
 Rakudo のコードもそのまま使わせてもらってる
 → `.DEPARSE` は Rakudo の RakuAST::Deparse をそのまま同梱
 → パッケージマネージャは本物の Zef をそのまま同梱
 <!-- ADR-14845, vendor/rakudo, vendor/zef -->
-<div class="en">We also use Rakudo's code as-is<br><code>.DEPARSE</code> ships Rakudo's RakuAST::Deparse verbatim<br>and the package manager is the real Zef</div>
+@en We also use Rakudo's code as-is
+@en <code>.DEPARSE</code> ships Rakudo's RakuAST::Deparse verbatim
+@en and the package manager is the real Zef
 ----
 これができるのは、Rakudo も Roast も doc も Zef も OSS だから
 → みんな Artistic License 2.0
 <!-- rakudo.org/about, Raku/roast, Raku/doc, ugexe/zef の LICENSE。mutsu README のサードパーティ表 -->
-<div class="en">This is possible because Rakudo, Roast, doc and Zef are open source<br>all under the Artistic License 2.0</div>
+@en This is possible because Rakudo, Roast, doc and Zef are open source
+@en all under the Artistic License 2.0
 ----
 なので mutsu は、意図的にライセンスを Rakudo に合わせて Artistic License 2.0
 → Rakudo のコード片を持ってくるとき、これが一番問題が起きないはず
-<div class="en">So mutsu deliberately uses the same Artistic License 2.0 as Rakudo<br>which should cause the fewest problems when bringing over Rakudo code</div>
+@en So mutsu deliberately uses the same Artistic License 2.0 as Rakudo
+@en which should cause the fewest problems when bringing over Rakudo code
 ----
 OSS だと、こういう広がり方もする
 → 26年分の積み上げを土台に、別の実装が生えてくる
-<div class="en">Open source can spread like this too<br>new implementations growing on 26 years of groundwork</div>
+@en Open source can spread like this too
+@en new implementations growing on 26 years of groundwork
 ----
 逆に言えば、mutsu も同じ
 → Artistic License 2.0 なので、Rust で Raku を作りたい人の土台にもなれるはず
-<div class="en">And the same goes for mutsu<br>Artistic License 2.0, so it can be a foundation for anyone building Raku in Rust</div>
+@en And the same goes for mutsu
+@en Artistic License 2.0, so it can be a foundation for anyone building Raku in Rust
 ----
 興味がある人がいたら
 → フォークして、もっといい実装を作ってみてください
 → そういう広がり方をしたら面白い
-<div class="en">If you're interested,<br>fork it and build a better implementation<br>It would be fun to see it spread that way</div>
+@en If you're interested,
+@en fork it and build a better implementation
+@en It would be fun to see it spread that way
 ----
 今回の YAPC のテーマは「パッチワーク」
 → mutsu もパッチワーク。Roast、doc、Rakudo のコード、Zef、同梱モジュールを縫い合わせてできている
 → 縫い合わせられたのは、どれも OSS で同じライセンスだったから
 <!-- YAPC::Tokyo 2026 のテーマ https://yapcjapan.org/2026tokyo/ -->
-<div class="en">This YAPC's theme is "patchwork"<br>mutsu is a patchwork too: stitched together from Roast, the docs, Rakudo's code, Zef and the bundled modules<br>possible because they are all open source under the same license</div>
+@en This YAPC's theme is "patchwork"
+@en mutsu is a patchwork too: stitched together from Roast, the docs, Rakudo's code, Zef and the bundled modules
+@en possible because they are all open source under the same license
 ----
 Larry と Raku コミュニティのみなさんに感謝！
 Thanks, Larry! Thanks, Raku community!
 ----
 *まとめ
-<div class="en">Summary</div>
+@en Summary
 ----
 - テストがあれば AI で実装は作れる
 - ただしトークン・ビルド環境・CI・時間は要る
-<div class="en">With tests, AI can build an implementation<br>but it takes tokens, a build environment, CI and time</div>
+@en With tests, AI can build an implementation
+@en but it takes tokens, a build environment, CI and time
 ----
 - KPI を設定して実装することが大事
   - Roast 通過率 → Rakudo より速いか → ecosystem 通過率
 - でも KPI はハックされる
-<div class="en">Set KPIs to drive implementation:<br>Roast pass rate → speed vs. Rakudo → ecosystem pass rate<br>but KPIs get gamed</div>
+@en Set KPIs to drive implementation:
+@en Roast pass rate → speed vs. Rakudo → ecosystem pass rate
+@en but KPIs get gamed
 ----
 - AI は大きな変更から逃げる
 - AI の「不可能」は疑う
 - やらかしたらルールにして残す
-<div class="en">AI dodges big changes / Don't take AI's "impossible" at face value / Turn every mistake into a rule</div>
+@en AI dodges big changes / Don't take AI's "impossible" at face value / Turn every mistake into a rule
 ----
 - GC や JIT みたいな根っこの判断は人間がやる
-<div class="en">Humans make the foundational calls, like GC and JIT</div>
+@en Humans make the foundational calls, like GC and JIT
 ----
 - 設計のトレードオフを変えると、起動はここまで縮む
 - (温まった後は Rakudo が速いところもまだある)
-<div class="en">Changing design trade-offs can shrink startup this much<br>(after warm-up, Rakudo is still faster in some places)</div>
+@en Changing design trade-offs can shrink startup this much
+@en (after warm-up, Rakudo is still faster in some places)
 ----
 - OSS なら、積み上げの上に別の実装が生える
 - mutsu もフォークしてみてください
-<div class="en">Open source lets new implementations grow on top of what came before<br>Please fork mutsu too</div>
+@en Open source lets new implementations grow on top of what came before
+@en Please fork mutsu too
 ----
 令和の今でも Raku の実装は作れる！
-<div class="en">Yes, you can build a new Raku implementation in 2026!</div>
+@en Yes, you can build a new Raku implementation in 2026!
 ----
 mutsu 1.0.0、使ってみてください
 >||
 mise use -g github:tokuhirom/mutsu
 ||<
-<div class="en">Please try mutsu 1.0.0</div>
+@en Please try mutsu 1.0.0
 ----
 Enjoy!

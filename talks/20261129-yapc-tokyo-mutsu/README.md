@@ -12,7 +12,7 @@ YAPC::Tokyo 2026 (2026-11-29) のトーク。
 - `bench-vs-rakudo.tsv` / `gen-bench-graph.py` / `bench-whole.svg` / `bench-section.svg` — Rakudo との実行時間比のグラフ。bench-data のスナップショットを TSV でコミットし、そこから SVG を描く
 - `gen-demo-shots.js` / `demo-*.png` — PDF（印刷）用のデモの静止画。印刷では iframe の中身が出ないので、代わりにこの画像を出す。デモを変えたら `node gen-demo-shots.js` で撮り直す（先に fetch-mutsu-wasm.sh が必要）
 - `fetch-mutsu-wasm.sh` — デモ用の wasm を取得するスクリプト
-- `add-english.py` — 各スライドに英語字幕 (`<div class="en">`) を付けるスクリプト。英訳はスクリプト内の辞書（スライドの最初の行がキー）。スライドを足したり直したりしたら辞書を更新して `python3 add-english.py` を再実行する（何度実行しても同じ結果になる）。未訳があると一覧を出して失敗する
+- 英語字幕は main.txt の各スライドに `@en 英文` の行で書く（複数行なら改行される）。presen5 が画面下に固定で出す
 - `fit.js` — ページごとに文字サイズを自動調整して、本文と英語字幕が画面に収まるようにする（下限あり）。presen5 本体は触らずこのトークだけで読み込む
 - `check-layout.js` — 全スライドが PC (1920x1080 / 1280x720) とスマホ (iPhone 13 / Pixel 7) で画面内に収まり、文字が下限より小さくならないかを Playwright で検査する。デモ直前のキー操作と、各デモ内の「次のスライド」ボタンも確認する
 - `package.json` / `package-lock.json` — レイアウト検査用の Playwright のバージョンを固定する
