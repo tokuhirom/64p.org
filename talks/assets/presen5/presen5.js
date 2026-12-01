@@ -109,6 +109,7 @@
             topics.innerHTML = this.format_cache[p][0];
             this.page_info = this.format_cache[p];
             this.steps = topics.querySelectorAll(".step").length;
+            topics.querySelectorAll("iframe").forEach(Presen.observe_iframe_keys);
             if (this.step === -1 || this.step > this.steps) {
                 this.step = this.steps;
             }
@@ -242,7 +243,49 @@
     };
     
     Presen.observe_key_event = function () {
-        document.addEventListener("keydown", function(e) {
+        document.addEventListener("keydown", Presen.handle_key);
+    };
+
+    // スライド内の iframe（デモなど）にフォーカスがあってもページ送りできるようにする。
+    // 同じオリジンの iframe だけ。入力欄にいるときは文字入力を優先し、Esc で入力欄から抜けるとページ送りに戻る
+    Presen.is_editable = function (el) {
+        return !!(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)));
+    };
+    Presen.observe_iframe_keys = function (iframe) {
+        var attach = function () {
+            var doc;
+            try {
+                doc = iframe.contentDocument;
+            } catch (e) {
+                return; // 別オリジン
+            }
+            if (!doc || doc.presen5_keys) {
+                return;
+            }
+            doc.presen5_keys = true;
+            doc.addEventListener("keydown", function (e) {
+                if (Presen.is_editable(e.target)) {
+                    if (e.key === "Escape") {
+                        e.target.blur();
+                    }
+                    return;
+                }
+                Presen.handle_key(e);
+            });
+        };
+        iframe.addEventListener("load", attach);
+        if (iframe.contentDocument && iframe.contentDocument.readyState === "complete") {
+            attach();
+        }
+    };
+
+    Presen.handle_key = function (e) {
+            if (e.ctrlKey || e.metaKey || e.altKey) {
+                return; // ブラウザのショートカットや、デモの Ctrl+Enter などは邪魔しない
+            }
+            if (Presen.is_editable(e.target)) {
+                return;
+            }
             switch(e.keyCode){
                 case 82: // r
                     // ページを再読み込みするとフルスクリーンが解除されるので、main.txt だけ読み直す
@@ -269,7 +312,6 @@
                     Presen.change_font_size('#topics', -10);
                     break;
             }
-        });
     };
     
     // スマホ向け: スワイプ・タップ・画面下のボタンでページ遷移できるようにする

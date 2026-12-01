@@ -94,9 +94,42 @@ function serve() {
     await ctx.close();
   }
 
+  // iframe（デモなど）があるページ: iframe にフォーカスがあっても j で次へ進めること。
+  // 入力欄があれば、入力中は j が文字入力になり、Esc で抜けると j で進めることも確かめる
+  const allSections = fs.readFileSync(path.join(ROOT, TALK, 'main.txt'), 'utf8').split('\n----\n');
+  const framePages = allSections.map((sec, i) => /<iframe\s/.test(sec) ? i + 1 : null).filter(n => n !== null && n < allSections.length);
+  if (framePages.length) {
+    const navCtx = await browser.newContext(VIEWPORTS[1].options);
+    await navCtx.route('**/*', r => /^http:\/\/127\.0\.0\.1:/.test(r.request().url()) ? r.continue() : r.abort());
+    const navPage = await navCtx.newPage();
+    for (const n of framePages) {
+      await navPage.goto(base + '#' + n);
+      await navPage.waitForFunction(n => location.hash === '#' + n && document.querySelector('#topics iframe'), n);
+      const frame = navPage.frameLocator('#topics iframe');
+      await frame.locator('body').waitFor();
+      const input = frame.locator('textarea, input[type=text]').first();
+      if (await input.count()) {
+        await input.click();
+        await navPage.keyboard.press('j');
+        await navPage.waitForTimeout(200);
+        if (await navPage.evaluate(() => location.hash) !== '#' + n) failures.push(`[iframe] #${n}: 入力欄で j を押したらページが進んだ`);
+        await navPage.keyboard.press('Escape');
+      } else {
+        await frame.locator('body').click({ position: { x: 2, y: 2 } });
+      }
+      await navPage.keyboard.press('j');
+      try {
+        await navPage.waitForFunction(n => location.hash === '#' + (n + 1), n, { timeout: 3000 });
+      } catch (e) {
+        failures.push(`[iframe] #${n}: iframe にフォーカスがあるときに j で次へ進めない`);
+      }
+    }
+    console.log(`iframe: ${framePages.length} pages checked (${framePages.join(', ')})`);
+    await navCtx.close();
+  }
+
   // 英語字幕（@en）を使っているトークなら、字幕の無いページを知らせる（失敗にはしない）
-  const sections = fs.readFileSync(path.join(ROOT, TALK, 'main.txt'), 'utf8').split('\n----\n');
-  const withEn = sections.map(sec => /^@en(\s|$)/m.test(sec));
+  const withEn = allSections.map(sec => /^@en(\s|$)/m.test(sec));
   if (withEn.some(Boolean)) {
     const missing = withEn.map((has, i) => has ? null : i + 1).filter(n => n !== null);
     if (missing.length) console.log(`英語字幕 (@en) が無いページ: ${missing.join(', ')}`);
