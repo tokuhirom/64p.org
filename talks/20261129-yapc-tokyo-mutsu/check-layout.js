@@ -1,7 +1,7 @@
 // 全スライドが 16:9 の PC とスマホで画面内に収まり、文字が小さすぎないことを確認する。
 // 使い方: node check-layout.js        (失敗があれば一覧を出して終了コード 1)
 //   スクリーンショットも見たいとき: SHOTS=dir node check-layout.js
-//   一部のスライドだけ: SLIDES=0,56,133 node check-layout.js
+//   一部のスライドだけ: SLIDES=1,57,134 node check-layout.js  （画面右上と同じ 1 始まりのページ番号）
 // Playwright と Chromium が必要。外部への通信は全部遮断した状態で開く（オフライン確認を兼ねる）。
 const http = require('http');
 const fs = require('fs');
@@ -45,14 +45,14 @@ function serve() {
     const ctx = await browser.newContext(vp.options);
     await ctx.route('**/*', r => /^http:\/\/127\.0\.0\.1:/.test(r.request().url()) ? r.continue() : r.abort());
     const page = await ctx.newPage();
-    await page.goto(base + '#0');
+    await page.goto(base + '#1');
     await page.waitForFunction(() => /^\d+$/.test(document.getElementById('total_page').textContent));
     const total = Number(await page.textContent('#total_page'));
     const only = process.env.SLIDES ? process.env.SLIDES.split(',').map(Number) : null;
     let checked = 0;
     for (let i = 0; i < total; i++) {
-      if (only && !only.includes(i)) continue;
-      await page.evaluate(n => { location.hash = '#' + n; }, i);
+      if (only && !only.includes(i + 1)) continue;
+      await page.evaluate(n => { location.hash = '#' + (n + 1); }, i);
       await page.waitForFunction(n => document.getElementById('current_page').textContent === String(n + 1)
         && document.getElementById('topics').dataset.fitOk !== undefined, i);
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -80,8 +80,8 @@ function serve() {
         }
         return { problems, size: t.dataset.fitSize, first: (t.innerText.split('\n')[0] || '').slice(0, 40) };
       });
-      if (shots) await page.screenshot({ path: path.join(shots, `${vp.name.replace(/\W+/g, '_')}-${String(i).padStart(3, '0')}.png`) });
-      if (res.problems.length) failures.push(`[${vp.name}] #${i} (${res.size}px) ${res.first}\n    ${res.problems.join('\n    ')}`);
+      if (shots) await page.screenshot({ path: path.join(shots, `${vp.name.replace(/\W+/g, '_')}-${String(i + 1).padStart(3, '0')}.png`) });
+      if (res.problems.length) failures.push(`[${vp.name}] #${i + 1} (${res.size}px) ${res.first}\n    ${res.problems.join('\n    ')}`);
       checked++;
     }
     console.log(`${vp.name}: ${checked} slides checked`);
@@ -97,13 +97,13 @@ function serve() {
   const navCtx = await browser.newContext(VIEWPORTS[0].options);
   await navCtx.route('**/*', r => /^http:\/\/127\.0\.0\.1:/.test(r.request().url()) ? r.continue() : r.abort());
   const navPage = await navCtx.newPage();
-  await navPage.goto(base + '#' + intro);
-  await navPage.waitForFunction(n => location.hash === '#' + n, intro);
+  await navPage.goto(base + '#' + (intro + 1));
+  await navPage.waitForFunction(n => location.hash === '#' + n, intro + 1);
   await navPage.keyboard.press('j');
-  await navPage.waitForFunction(n => location.hash === '#' + (n + 1), intro);
+  await navPage.waitForFunction(n => location.hash === '#' + n, intro + 2);
   for (let i = 0; i < demos; i++) {
     await navPage.frameLocator('iframe').locator('#next-slide').click();
-    await navPage.waitForFunction(n => location.hash === '#' + n, intro + i + 2);
+    await navPage.waitForFunction(n => location.hash === '#' + n, intro + i + 3);
   }
   console.log(`Navigation: j key and ${demos} demo buttons checked`);
   await navCtx.close();
