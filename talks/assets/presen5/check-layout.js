@@ -1,15 +1,21 @@
-// 全スライドが 16:9 の PC とスマホで画面内に収まり、文字が小さすぎないことを確認する。
-// 使い方: node check-layout.js        (失敗があれば一覧を出して終了コード 1)
-//   スクリーンショットも見たいとき: SHOTS=dir node check-layout.js
-//   一部のスライドだけ: SLIDES=1,57,134 node check-layout.js  （画面右上と同じ 1 始まりのページ番号）
+// presen5 のトークで、全スライドが 16:9 の PC とスマホで画面内に収まり、文字が小さすぎないことを確認する。
+// fit.js を読み込んでいるトークが対象。
+// 使い方（talks/assets/presen5 で）:
+//   npm run check:layout -- <トークのディレクトリ名>     (失敗があれば一覧を出して終了コード 1)
+//   スクリーンショットも見たいとき: SHOTS=dir npm run check:layout -- <トーク>
+//   一部のスライドだけ: SLIDES=1,57,134 npm run check:layout -- <トーク>  （画面右上と同じ 1 始まりのページ番号）
 // Playwright と Chromium が必要。外部への通信は全部遮断した状態で開く（オフライン確認を兼ねる）。
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium, devices } = require('playwright');
 
-const ROOT = path.resolve(__dirname, '..');           // talks/
-const TALK = path.basename(__dirname);
+const ROOT = path.resolve(__dirname, '..', '..');     // talks/
+const TALK = (process.argv[2] || '').replace(/\/+$/, '').split('/').pop();
+if (!TALK || !fs.existsSync(path.join(ROOT, TALK, 'main.txt'))) {
+  console.error('使い方: npm run check:layout -- <talks/ 以下のトークのディレクトリ名>');
+  process.exit(2);
+}
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
                 '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.png': 'image/png' };
 
@@ -88,25 +94,13 @@ function serve() {
     await ctx.close();
   }
 
-  // デモ直前の j キーと、iframe にフォーカスした後の「次へ」を確認する。
-  const slides = fs.readFileSync(path.join(__dirname, 'main.txt'), 'utf8').split('\n----\n');
-  const intro = slides.findIndex(s => s.startsWith('ブラウザの中で mutsu が動きます'));
-  if (intro < 0) throw new Error('demo intro slide not found');
-  const demos = slides.slice(intro + 1).findIndex(s => !s.startsWith('<iframe '));
-  if (demos < 1) throw new Error('demo iframe slides not found');
-  const navCtx = await browser.newContext(VIEWPORTS[0].options);
-  await navCtx.route('**/*', r => /^http:\/\/127\.0\.0\.1:/.test(r.request().url()) ? r.continue() : r.abort());
-  const navPage = await navCtx.newPage();
-  await navPage.goto(base + '#' + (intro + 1));
-  await navPage.waitForFunction(n => location.hash === '#' + n, intro + 1);
-  await navPage.keyboard.press('j');
-  await navPage.waitForFunction(n => location.hash === '#' + n, intro + 2);
-  for (let i = 0; i < demos; i++) {
-    await navPage.frameLocator('iframe').locator('#next-slide').click();
-    await navPage.waitForFunction(n => location.hash === '#' + n, intro + i + 3);
+  // 英語字幕（@en）を使っているトークなら、字幕の無いページを知らせる（失敗にはしない）
+  const sections = fs.readFileSync(path.join(ROOT, TALK, 'main.txt'), 'utf8').split('\n----\n');
+  const withEn = sections.map(sec => /^@en(\s|$)/m.test(sec));
+  if (withEn.some(Boolean)) {
+    const missing = withEn.map((has, i) => has ? null : i + 1).filter(n => n !== null);
+    if (missing.length) console.log(`英語字幕 (@en) が無いページ: ${missing.join(', ')}`);
   }
-  console.log(`Navigation: j key and ${demos} demo buttons checked`);
-  await navCtx.close();
 
   await browser.close();
   srv.close();

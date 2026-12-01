@@ -13,9 +13,7 @@ YAPC::Tokyo 2026 (2026-11-29) のトーク。
 - `gen-demo-shots.js` / `demo-*.png` — PDF（印刷）用のデモの静止画。印刷では iframe の中身が出ないので、代わりにこの画像を出す。デモを変えたら `node gen-demo-shots.js` で撮り直す（先に fetch-mutsu-wasm.sh が必要）
 - `fetch-mutsu-wasm.sh` — デモ用の wasm を取得するスクリプト
 - 英語字幕は main.txt の各スライドに `@en 英文` の行で書く（複数行なら改行される）。presen5 が画面下に固定で出す
-- `fit.js` — ページごとに文字サイズを自動調整して、本文と英語字幕が画面に収まるようにする（下限あり）。presen5 本体は触らずこのトークだけで読み込む
-- `check-layout.js` — 全スライドが PC (1920x1080 / 1280x720) とスマホ (iPhone 13 / Pixel 7) で画面内に収まり、文字が下限より小さくならないかを Playwright で検査する。デモ直前のキー操作と、各デモ内の「次のスライド」ボタンも確認する
-- `package.json` / `package-lock.json` — レイアウト検査用の Playwright のバージョンを固定する
+- 文字サイズの自動調整（`fit.js` / `fit.css`）とレイアウト検査（`check-layout.js`）は presen5 側（`../assets/presen5/`）にある
 - `memo.md` — ネタメモ（採用/未採用、出典、当日更新リスト）
 
 ## 発表前の準備（ネットワークがあるうちに）
@@ -63,21 +61,12 @@ python3 -m http.server 8000
 
 ## レイアウト検査
 
-スライドを直したら必ず実行する（外部通信を遮断した状態で開くので、オフライン確認も兼ねる）。
+スライドを直したら必ず実行する（外部通信を遮断した状態で開くので、オフライン確認も兼ねる）。手順は [presen5 の README](../assets/presen5/README.md) を参照。
 
 ```sh
-npm ci
-npx playwright install chromium
+cd ../assets/presen5
+npm run check:layout -- 20261129-yapc-tokyo-mutsu
 ```
-
-`npm ci` は初回と `package-lock.json` が変わったときに実行する。Chromium のインストールも初回のみでよい。
-
-```sh
-npm run check:layout                       # 全スライド × 4画面。NG があれば一覧を出して終了コード 1
-SLIDES=1,57,134 SHOTS=/tmp/shots npm run check:layout   # 一部だけ（画面右上と同じページ番号）、スクリーンショット付き
-```
-
-文字の下限は PC が画面の高さの 3.5%（最低 28px）、スマホが 16px。収まらないと NG になるので、そのスライドは分割する。
 
 ## オフライン確認
 

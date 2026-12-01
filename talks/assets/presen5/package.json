@@ -1,4 +1,5 @@
 {
+  "name": "presen5",
   "private": true,
   "scripts": {
     "check:layout": "node check-layout.js"
