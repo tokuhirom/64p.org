@@ -74,7 +74,7 @@ npx playwright install chromium
 
 ```sh
 npm run check:layout                       # 全スライド × 4画面。NG があれば一覧を出して終了コード 1
-SLIDES=0,56,133 SHOTS=/tmp/shots npm run check:layout   # 一部だけ、スクリーンショット付き
+SLIDES=1,57,134 SHOTS=/tmp/shots npm run check:layout   # 一部だけ（画面右上と同じページ番号）、スクリーンショット付き
 ```
 
 文字の下限は PC が画面の高さの 3.5%（最低 28px）、スマホが 16px。収まらないと NG になるので、そのスライドは分割する。

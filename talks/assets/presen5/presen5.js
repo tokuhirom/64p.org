@@ -22,14 +22,17 @@
     
             setInterval(function () { self.cron(); }, 500);
         },
-        init_page: function () {
-            if (location.hash === "") {
-                this.page = 0;
-            } else {
-                this.page = Number(location.hash.substr(1)) || 0;
+        // URL の #N は画面の表示と同じ 1 始まり（内部の this.page は 0 始まり）。
+        // スライドを減らした後の古いリンクなど、範囲外のページ番号は端に寄せる
+        page_from_hash: function () {
+            var n = Number(location.hash.substr(1));
+            if (location.hash === "" || isNaN(n)) {
+                return 0;
             }
-            // スライドを減らした後の古いリンクなど、範囲外のページ番号は端に寄せる
-            this.page = Math.max(0, Math.min(Math.floor(this.page), this.sections.length - 1));
+            return Math.max(0, Math.min(Math.floor(n) - 1, this.sections.length - 1));
+        },
+        init_page: function () {
+            this.page = this.page_from_hash();
         },
         init_sections: function() {
             this.sections = this.data.split('\n----\n');
@@ -110,7 +113,7 @@
                 this.step = this.steps;
             }
             this.apply_step();
-            location.hash = "#" + p;
+            location.hash = "#" + (p + 1);
         },
         apply_step: function () {
             var step = this.step;
@@ -326,13 +329,12 @@
 
         // ブラウザの戻る/進むや手動での #N 変更に追従する
         window.addEventListener("hashchange", function () {
-            var p = Number(location.hash.substr(1));
-            if (!Presen.sections || isNaN(p)) {
+            if (!Presen.sections) {
                 return;
             }
-            p = Math.max(0, Math.min(Math.floor(p), Presen.sections.length - 1));
+            var p = Presen.page_from_hash();
             if (p === Presen.page) {
-                location.hash = "#" + p; // 範囲外の番号を打ち込まれたら表示中のページに戻す
+                location.hash = "#" + (p + 1); // 範囲外の番号を打ち込まれたら表示中のページに戻す
                 return;
             }
             Presen.page = p;
