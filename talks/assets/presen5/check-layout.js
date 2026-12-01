@@ -128,6 +128,32 @@ function serve() {
     await navCtx.close();
   }
 
+  // 発表者ビュー: スライドの窓と一緒に開いて、ページ送りが同期することを確かめる
+  {
+    const pvCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await pvCtx.route('**/*', r => /^http:\/\/127\.0\.0\.1:/.test(r.request().url()) ? r.continue() : r.abort());
+    const errors = [];
+    const main = await pvCtx.newPage();
+    main.on('pageerror', e => errors.push(e.message));
+    await main.goto(base + '#1');
+    await main.waitForFunction(() => /^\d+$/.test(document.getElementById('total_page').textContent));
+    const pv = await pvCtx.newPage();
+    pv.on('pageerror', e => errors.push(e.message));
+    await pv.goto(base + '?presenter#1');
+    await pv.waitForFunction(() => document.getElementById('pv_current_caption') && /^いま 1 \//.test(document.getElementById('pv_current_caption').textContent));
+    await pv.keyboard.press('j');
+    await pv.keyboard.press('j');
+    try {
+      await main.waitForFunction(() => location.hash !== '#1', null, { timeout: 3000 });
+      await pv.waitForFunction(h => document.getElementById('pv_current_caption').textContent.startsWith('いま ' + h.slice(1) + ' /'), await main.evaluate(() => location.hash), { timeout: 3000 });
+    } catch (e) {
+      failures.push('[発表者ビュー] j でスライドの窓が進まない、または発表者ビューが追従しない');
+    }
+    if (errors.length) failures.push('[発表者ビュー] JavaScript のエラー: ' + errors.join(' / '));
+    console.log(`発表者ビュー: ${await pv.textContent('#pv_pace_label')}（${await pv.textContent('#pv_current_caption')}）`);
+    await pvCtx.close();
+  }
+
   // 英語字幕（@en）を使っているトークなら、字幕の無いページを知らせる（失敗にはしない）
   const withEn = allSections.map(sec => /^@en(\s|$)/m.test(sec));
   if (withEn.some(Boolean)) {

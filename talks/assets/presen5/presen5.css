@@ -12,7 +12,7 @@ body * {
     /* word-break: break-all; */
 }
 
-:is(#topics, .print_topics) {
+:is(#topics, .print_topics, .preview_topics) {
     margin-left: 20px;
     margin-right: 20px;
     margin-top: 60px;
@@ -23,20 +23,20 @@ body * {
     text-align: center;
 }
 
-:is(#topics, .print_topics) h2 {
+:is(#topics, .print_topics, .preview_topics) h2 {
     font-style: bold;
     color: #532232;
     // font-style: italic;
 }
 
-:is(#topics, .print_topics) h3 {
+:is(#topics, .print_topics, .preview_topics) h3 {
     padding : 15px;
     font-size : 220%;
     line-height : 1;
     font-style: italic;
 }
 
-:is(#topics, .print_topics) pre {
+:is(#topics, .print_topics, .preview_topics) pre {
     padding-left: 4px;
     font-size: 80%;
     background-color: #eceeee;
@@ -48,60 +48,60 @@ body * {
     color: black;
 }
 
-:is(#topics, .print_topics) ul {
+:is(#topics, .print_topics, .preview_topics) ul {
     text-align: left;
 }
-:is(#topics, .print_topics) ul li {
+:is(#topics, .print_topics, .preview_topics) ul li {
     text-align: left;
     margin-bottom: 90px;
 }
 
-:is(#topics, .print_topics) .code {
+:is(#topics, .print_topics, .preview_topics) .code {
     padding-left: 4px;
     font-size: 80%;
     background-color: #202010;
     text-align: left;
 }
 
-:is(#topics, .print_topics) .list {
+:is(#topics, .print_topics, .preview_topics) .list {
     font-size: 90%;
     text-align: left;
     margin-bottom: 18px;
 }
-:is(#topics, .print_topics) .list::before {
+:is(#topics, .print_topics, .preview_topics) .list::before {
     content: '・'
 }
-:is(#topics, .print_topics) .plain_list .list::before { content: '' }
+:is(#topics, .print_topics, .preview_topics) .plain_list .list::before { content: '' }
 
-:is(#topics, .print_topics) .list_child {
+:is(#topics, .print_topics, .preview_topics) .list_child {
     font-size: 80%;
     text-align: left;
     margin-left: 40px;
 }
-:is(#topics, .print_topics) .list_child::before {
+:is(#topics, .print_topics, .preview_topics) .list_child::before {
     content: '・'
 }
 
-:is(#topics, .print_topics) .note {
+:is(#topics, .print_topics, .preview_topics) .note {
     text-align: right;
     color: #cccccc;
     font-size: small;
 }
-:is(#topics, .print_topics) a {
+:is(#topics, .print_topics, .preview_topics) a {
     color: #1a5fb4;
 }
-:is(#topics, .print_topics) a:hover {
+:is(#topics, .print_topics, .preview_topics) a:hover {
     color: #3584e4;
 }
-:is(#topics, .print_topics) strong {
+:is(#topics, .print_topics, .preview_topics) strong {
     color: #b3261e;
 }
-:is(#topics, .print_topics) .step_hidden {
+:is(#topics, .print_topics, .preview_topics) .step_hidden {
     visibility: hidden;
 }
-:is(#topics, .print_topics) img {
+:is(#topics, .print_topics, .preview_topics) img {
 }
-:is(#topics, .print_topics) code {
+:is(#topics, .print_topics, .preview_topics) code {
     background-color: #eceeee;
     word-break: none;
     border: 1px solid #ddd;
@@ -238,7 +238,8 @@ pre B {
 /* PDF出力(印刷)用: 全スライドを1ページ1枚で並べる */
 
 #header #pdf_button,
-#header #fullscreen_button {
+#header #fullscreen_button,
+#header #presenter_button {
     margin-right: 12px;
     padding: 0 8px;
     border: 1px solid #999;
@@ -328,7 +329,7 @@ pre B {
     font-size: 100%;
 }
 /* PDF（印刷）では本文の下に小さくグレーで */
-.print_topics .en {
+:is(.print_topics, .preview_topics) .en {
     display: block;
     margin-top: .8em;
     font-size: 42%;
@@ -344,9 +345,14 @@ pre B {
 .print_topics .print-only { display: block; max-width: 100%; max-height: 120mm; margin: 0 auto; border: 1px solid #ddd; }
 
 /* {{...}}: いちばん言いたい数字などを大きく赤く */
-:is(#topics, .print_topics) .big {
+:is(#topics, .print_topics, .preview_topics) .big {
     font-size: 250%;
     font-weight: bold;
     color: #d4380d;
     white-space: nowrap;
+}
+
+/* 発表者ビューはスマホでは使わないのでボタンを出さない */
+@media (pointer: coarse), (max-width: 700px) {
+    #header #presenter_button { display: none; }
 }
