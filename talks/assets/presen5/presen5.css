@@ -342,3 +342,11 @@ pre B {
 #topics .print-only { display: none; }
 .print_topics iframe { display: none; }
 .print_topics .print-only { display: block; max-width: 100%; max-height: 120mm; margin: 0 auto; border: 1px solid #ddd; }
+
+/* {{...}}: いちばん言いたい数字などを大きく赤く */
+:is(#topics, .print_topics) .big {
+    font-size: 250%;
+    font-weight: bold;
+    color: #d4380d;
+    white-space: nowrap;
+}
