@@ -4,7 +4,8 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
+// Playwright は talks/assets/presen5 で npm ci したものを使う
+const { chromium } = require(require.resolve('playwright', { paths: [require('path').join(__dirname, '../assets/presen5')] }));
 
 const ROOT = path.resolve(__dirname, '..');
 const TALK = path.basename(__dirname);

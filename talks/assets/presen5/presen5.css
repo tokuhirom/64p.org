@@ -337,3 +337,8 @@ pre B {
     font-weight: normal;
     font-family: "Helvetica Neue", Arial, sans-serif;
 }
+
+/* iframe（デモなど）は印刷に出ないので、PDF では代わりに class="print-only" の静止画を出す */
+#topics .print-only { display: none; }
+.print_topics iframe { display: none; }
+.print_topics .print-only { display: block; max-width: 100%; max-height: 120mm; margin: 0 auto; border: 1px solid #ddd; }

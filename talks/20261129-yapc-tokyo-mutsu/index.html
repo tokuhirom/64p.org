@@ -5,17 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>mutsu - 令和の時代に JIT 搭載の Raku インタープリタを実装した話</title>
     <link href="../assets/presen5/presen5.css" rel="stylesheet" type="text/css" media="all" />
-    <style>
-      /* デモの iframe は印刷に出ないので、PDF では代わりに静止画 (gen-demo-shots.js) を出す */
-      #topics .print-only { display:none; }
-      .print_topics iframe { display:none; }
-      .print_topics .print-only { display:block; max-width:100%; max-height:120mm; margin:0 auto; border:1px solid #ddd; }
-      /* 余白は文字サイズに比例させる（fit.js が文字サイズを縮めたときに余白だけ残らないように） */
-      #topics ul li { margin-bottom: .3em; }
-      #topics h3 { padding: .2em; }
-      /* presen5 は pre の文字サイズを画面幅から px で上書きするので、本文に比例させて折り返す */
-      #topics pre { font-size: .55em !important; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all; overflow-x: visible; }
-    </style>
+    <link href="../assets/presen5/fit.css" rel="stylesheet" type="text/css" media="all" />
 </head>
 <body>
     <div id="container">
@@ -34,6 +24,6 @@
     <script type="text/javascript" src="../assets/jquery-3.7.1.min.js"></script>
     
 <script type="text/javascript" src="../assets/presen5/presen5.js"></script>
-<script type="text/javascript" src="fit.js"></script>
+<script type="text/javascript" src="../assets/presen5/fit.js"></script>
 </body>
 </html>
