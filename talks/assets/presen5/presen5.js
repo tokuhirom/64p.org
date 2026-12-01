@@ -162,12 +162,19 @@
         },
         'Hatena': {
             format_text: function (text) {
-                return text.replace(/\\p\{WHITE FROWNING FACE\}/, '&#x2639;')
+                text = text.replace(/\\p\{WHITE FROWNING FACE\}/, '&#x2639;')
                     .replace(/\\p\{WHITE SMILING FACE\}/g, '&#x263a;')
-                    .replace(/\\p\{BLACK SMILING FACE\}/g, '&#x263b;')
-                    .replace(/`(.*?)`/g, '<code>$1</code>')
-                    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                    .replace(/\\p\{BLACK SMILING FACE\}/g, '&#x263b;');
+                // `...` の中は記法を解釈しない（コード中の ** や {{ }} をそのまま出す）
+                return text.split(/(`.*?`)/).map(function (part, i) {
+                    if (i % 2 === 1) {
+                        return '<code>' + part.slice(1, -1) + '</code>';
+                    }
+                    return part
+                        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+                        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\{\{(.+?)\}\}/g, '<span class="big">$1</span>'); // {{...}}: 大きく赤く
+                }).join("");
             },
             format: function (text) {
                 var lines = text.split(/\n/);
@@ -234,6 +241,8 @@
         }
     };
     
+    window.Presen = Presen; // 発表者ビューや検査スクリプトから使う
+
     Date.prototype.hms = function () {
         return '' + Presen.two_column(this.getHours()) + ":" + Presen.two_column(this.getMinutes()) + ":" + Presen.two_column(this.getSeconds());
     };
