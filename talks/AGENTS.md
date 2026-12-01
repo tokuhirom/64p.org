@@ -1,6 +1,6 @@
 # talks/
 
-発表スライド置き場。各ディレクトリは presen5 (`talks/assets/presen5/`) で `main.txt` を表示する。
+発表スライド置き場。各ディレクトリは presen5 (`talks/assets/presen5/`) で `main.txt` を表示する。記法・操作・発表者ビューは `assets/presen5/README.md` を参照。
 
 ## 必須: 会場でネットワークなしで動くこと
 
@@ -16,4 +16,4 @@
 - 発表は 16:9 のプロジェクタ。スライドの文字は全部画面内に収まっていること（はみ出し・見切れ禁止）。
 - 同じスライドをスマホでも問題なく見られること（あとで公開して見てもらうため）。
 - 収めるために文字を小さくしすぎない。下限を決めて、それより小さくしないと収まらないスライドは分割する。
-- Playwright で全スライドを検査するスクリプトを用意して確認する（例: `20261129-yapc-tokyo-mutsu/check-layout.js`）。
+- presen5 の `fit.js` で文字サイズを自動調整し、`assets/presen5/check-layout.js` で全スライドを Playwright で検査する（手順は `assets/presen5/README.md`）。
