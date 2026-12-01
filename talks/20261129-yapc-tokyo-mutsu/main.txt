@@ -6,37 +6,15 @@ tokuhirom
 </div>
 @en mutsu: Building a Raku Interpreter with a JIT in 2026
 @en mutsu is pronounced /mɯtsɯ/ ("MOO-tsoo")
+@duration 40
 <!--
-40分の時間配分(目安)  全190枚・1枚およそ12秒。デモは3分見ておく
- 0:00 昔話（Perl6/Raku の歴史）  3.5分 (20枚)
- 3:30 なぜ作るのか・大AI時代  4.5分 (23枚)
- 8:00 規模の数字  2.5分 (13枚)
-10:30 KPI の話  2分 (11枚)
-12:30 パーサー  1分 (5枚)
-13:30 Byte code interpreter  3分 (16枚)
-16:30 小さい差分に逃げる問題  2分 (11枚)
-18:30 丸投げできないもの（GC/JIT）  3.5分 (18枚)
-22:00 ベンチマーク  2分 (10枚)
-24:00 もう一つの実装・Raku Weekly  2.5分 (14枚)
-26:30 AI のやらかし  1分 (6枚)
-27:30 いまどうなってるか  2分 (11枚)
-29:30 デモ  3分 (6枚)
-32:30 1.0.0 リリース  1分 (4枚)
-33:30 巨人の肩の上  2分 (11枚)
-35:30 まとめ  2分 (10枚)
-37:30 終了（2.5分の余裕）
+40分。時間の予定は各章の最初のスライドの @time に書いてある（発表者ビュー: s キー）。デモは3分見ておく。
 数字は主に 2026-11-22 時点。JIT 比較グラフは 2026-11-23 時点。
 当日朝に README / HISTORY.tsv / bench-data で更新すること。
 -->
 ----
 *Agenda
-- Raku の昔話
-- なぜ作るのか・いまの規模
-- どうやって作ったか（KPI・パーサー・バイトコード・GC・JIT）
-- ベンチマーク
-- もう一つの実装と、Raku の世界の変化
-- いまどうなってるか・デモ・これから
-- まとめ
+@agenda
 @en Agenda
 @en A bit of Raku history / Why build it, and how big it is now / How it was built (KPIs, parser, bytecode, GC, JIT)
 @en Benchmarks / Another implementation, and how the Raku world changed / Where things stand, demo, what's next / Wrap-up
@@ -49,6 +27,7 @@ Larry が Raku の話をしてたから
 @en Raku is what used to be called Perl 6
 ----
 *３分間昔話をします
+@time 0:30 Raku の昔話
 <div style="font-size:45%; color:#666; font-weight:normal;">（昔のことなので、間違っていたらごめんなさい）</div>
 @en A 3-minute history lesson
 @en (it was a long time ago, so forgive me if I get anything wrong)
@@ -178,6 +157,7 @@ NQP (Not Quite Perl)
 @en startup overhead
 ----
 *なぜ作るのか
+@time 3:30 なぜ作るのか・いまの規模
 @en Why build another one?
 ----
 Raku 自体は好きなんですよ
@@ -307,6 +287,7 @@ AI に document を読ませて、どういう実装手順で実装していく�
 @en And then: lots and lots of implementing...
 ----
 *ちなみに今どれぐらいの規模かというと
+@time 8:00
 - 2026年2月から約10ヶ月
 - コミット 33,457
 - マージした PR 14,851（1日 50 PR ぐらい）
@@ -348,6 +329,7 @@ AI に document を読ませて、どういう実装手順で実装していく�
 @en set goals / make decisions / push back
 ----
 *KPI の話
+@time 10:30 どうやって作ったか（KPI・パーサー・バイトコード・GC・JIT）
 @en On KPIs
 ----
 HISTORY-pass.svg というファイルを用意。
@@ -397,6 +379,7 @@ KPI を変えていく
 @en Roast pass rate → speed vs. Rakudo → ecosystem pass rate
 ----
 *パーサーの話
+@time 12:30
 @en The parser
 ----
 パーサー、普通に実装させてたら詰んだ。
@@ -424,6 +407,7 @@ Rakudo は 2026.09 で RakuAST をデフォルトにした
 @en mutsu follows the path the Rakudo developers spent years building
 ----
 *Byte code interpreter の話
+@time 13:30
 @en The bytecode interpreter
 ----
 Byte code interpreter にしたいと思い立つ。
@@ -494,6 +478,7 @@ AI の「不可能」は
 @en it means "impossible as an extension of the current design"
 ----
 *小さい差分に逃げる問題
+@time 16:30
 @en Hiding behind small diffs
 ----
 逃げ方その1: 大きな設計変更をお願いすると
@@ -533,6 +518,7 @@ JSON::Fast が動かない
 @en (August 2026)
 ----
 *丸投げできないもの
+@time 18:30
 @en Things you can't just hand off
 ----
 - GC
@@ -615,6 +601,7 @@ GC を先に「参照カウント + 非移動 + 世代別じゃない」にし�
 @en JIT on/off: median runtime of 7 runs; shorter is faster
 ----
 *ベンチマーク
+@time 22:00 ベンチマーク
 @en Benchmarks
 ----
 bench CI というのを作った
@@ -672,6 +659,7 @@ bench CI というのを作った
 @en Please take a look
 ----
 *もう一つの実装
+@time 24:00 もう一つの実装と、Raku の世界の変化
 @en Another implementation
 ----
 開発の途中で Raku++ (rakupp) の存在に気づく
@@ -737,6 +725,7 @@ Raku++ と Mutsu
 @en That made me happy
 ----
 *AI のやらかし
+@time 26:30
 @en When AI goes off on its own
 ----
 頼んでいない upstream の変更を AI が始める
@@ -763,6 +752,7 @@ AI がやらかしたら、全部ルールとして書き残す
 @en AGENTS.md is now 567 lines
 ----
 *いまどうなってるか
+@time 27:30 いまどうなってるか・デモ・これから
 @en Where things stand
 ----
 Roast (spectest.data) 1,425 / 1,425 ファイル
@@ -828,6 +818,7 @@ WebAssembly にもなる
 @en a playground that runs in the browser
 ----
 *デモ
+@time 29:30
 <!-- WebAssembly 版 mutsu をスライドに埋め込み。事前に fetch-mutsu-wasm.sh でローカルへ取得する -->
 @en Demo
 ----
@@ -853,6 +844,7 @@ WebAssembly 版をここで実行
 <!-- iframe 内にフォーカスがある場合は、デモ内の「次のスライド」ボタンを使う -->
 ----
 *そして
+@time 32:30
 @en And...
 ----
 昨日 (11/28)
@@ -909,6 +901,7 @@ native kernels (ADR-19288、11/28 に採用、もう入った)
 @en With them, fib went from 1.2x to 28x faster than Rakudo
 ----
 *巨人の肩の上
+@time 33:30
 @en On the shoulders of giants
 ----
 mutsu は、Rakudo の人たちが積み上げてきたものの上に乗っかってる
@@ -975,6 +968,7 @@ Larry と Raku コミュニティのみなさんに感謝！
 Thanks, Larry! Thanks, Raku community!
 ----
 *まとめ
+@time 35:30 まとめ
 @en Summary
 ----
 - テストがあれば AI で実装は作れる
@@ -1017,3 +1011,4 @@ mise use -g github:tokuhirom/mutsu
 @en Please try mutsu 1.0.0
 ----
 Enjoy!
+@time 37:30

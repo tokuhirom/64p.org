@@ -36,6 +36,7 @@
         },
         init_sections: function() {
             this.sections = this.data.split('\n----\n');
+            this.plan = Presen.parse_plan(this.sections);
         },
         init_title: function() {
             var title = this.sections[0].split(/\n/)[0];
@@ -121,6 +122,7 @@
             document.querySelectorAll("#topics .step").forEach(function (el, i) {
                 el.classList.toggle("step_hidden", i >= step);
             });
+            Presen.broadcast_state();
         },
         two_column: function (i) {
             var m = "" + i;
@@ -186,6 +188,19 @@
                     // @en 行: 英語字幕。複数行あれば改行でつなぎ、ページ下部にまとめて出す
                     if (mode !== "pre" && /^@en(\s|$)/.test(v)) {
                         en.push(Presen.Formatter.Hatena.format_text(v.replace(/^@en\s?/, "")));
+                        return;
+                    }
+                    // @time / @duration は発表者ビュー用の予定。スライドには出さない
+                    if (mode !== "pre" && /^@(time|duration)(\s|$)/.test(v)) {
+                        return;
+                    }
+                    // @agenda: @time に章名を書いたものを一覧にする
+                    if (mode !== "pre" && /^@agenda\s*$/.test(v)) {
+                        (Presen.plan ? Presen.plan.marks : []).forEach(function (m) {
+                            if (m.label) {
+                                context.push(Presen.Formatter.Hatena.format_text(m.label).tag("div", "list"));
+                            }
+                        });
                         return;
                     }
                     if (/^(\*\s)/.test(v)) {
@@ -311,6 +326,11 @@
     
                 case 70: // f
                     Presen.toggle_fullscreen();
+                    e.stopPropagation();
+                    break;
+
+                case 83: // s
+                    Presen.open_presenter();
                     e.stopPropagation();
                     break;
     
@@ -466,6 +486,22 @@
         page_info.insertBefore(button, page_info.firstChild);
     };
 
+    // 発表者ビューを開くボタン（s キーでも開く）。スマホでは出さない
+    Presen.observe_presenter_button = function () {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.id = "presenter_button";
+        button.textContent = "発表者";
+        button.title = "発表者ビューを別ウィンドウで開きます（s キーでも開きます）";
+        button.addEventListener("click", function (e) {
+            e.stopPropagation();
+            Presen.open_presenter();
+            button.blur();
+        });
+        var page_info = document.getElementById("page_info");
+        page_info.insertBefore(button, page_info.firstChild);
+    };
+
     // フルスクリーン: f キーか「全画面」ボタンで切り替える。
     // iPhone の Safari のように Fullscreen API が使えないブラウザではボタンを出さない
     Presen.fullscreen_element = function () {
@@ -506,6 +542,95 @@
 
     // -------------------------------------------------------------------------
     
+    // -------------------------------------------------------------------------
+    // 時間の予定: スライドに書いた「@time 3:30 章名」と「@duration 40」（分）を読む。
+    // @time は「このスライドを何分何秒に始める予定か」。章名を書くと @agenda と発表者ビューの章一覧に出る
+    Presen.parse_plan = function (sections) {
+        var plan = { duration: null, marks: [] };
+        sections.forEach(function (sec, page) {
+            var pre = false;
+            sec.split(/\n/).forEach(function (line) {
+                if (/^>\|\|/.test(line)) { pre = true; return; }
+                if (/^\|\|</.test(line)) { pre = false; return; }
+                if (pre) { return; }
+                var m = line.match(/^@time\s+(\d+):(\d{1,2})(?:\s+(.+))?\s*$/);
+                if (m) {
+                    var heading = (sec.split(/\n/).filter(function (l) { return !/^(@|<!--)/.test(l) && l.trim() !== ""; })[0] || "").replace(/^\*+\s*/, "");
+                    plan.marks.push({ page: page, t: Number(m[1]) * 60 + Number(m[2]), label: m[3] || null, name: m[3] || heading });
+                }
+                var d = line.match(/^@duration\s+(\d+(?:\.\d+)?)\s*$/);
+                if (d) {
+                    plan.duration = Math.round(Number(d[1]) * 60);
+                }
+            });
+        });
+        plan.marks.sort(function (a, b) { return a.page - b.page; });
+        return plan;
+    };
+    // p ページ目（0 始まり）を始める予定の時刻（秒）。p = 総ページ数 なら終わりの予定。@time が無ければ null
+    Presen.planned_time = function (p) {
+        var plan = Presen.plan, n = Presen.sections.length;
+        if (!plan || (!plan.marks.length && !plan.duration)) {
+            return null;
+        }
+        var anchors = [{ page: 0, t: 0 }];
+        plan.marks.forEach(function (m) {
+            if (m.page === 0) { anchors[0] = { page: 0, t: m.t }; } else { anchors.push({ page: m.page, t: m.t }); }
+        });
+        if (plan.duration !== null && anchors[anchors.length - 1].page < n) {
+            anchors.push({ page: n, t: plan.duration });
+        }
+        for (var i = 0; i < anchors.length - 1; i++) {
+            var a = anchors[i], b = anchors[i + 1];
+            if (p >= a.page && p <= b.page) {
+                return a.t + (b.t - a.t) * (p - a.page) / Math.max(1, b.page - a.page);
+            }
+        }
+        return anchors[anchors.length - 1].t;
+    };
+
+    // 発表者ビュー（別ウィンドウ）との同期。同じ main.txt を開いている窓どうしで BroadcastChannel を使う
+    // .../talk/ と .../talk/index.html を同じトークとして扱う
+    Presen.talk_path = function () {
+        return location.pathname.replace(/index\.html$/, "");
+    };
+    Presen.channel = function () {
+        if (Presen._channel === undefined) {
+            Presen._channel = window.BroadcastChannel ? new BroadcastChannel("presen5:" + Presen.talk_path()) : null;
+        }
+        return Presen._channel;
+    };
+    Presen.broadcast_state = function () {
+        var ch = Presen.channel();
+        if (ch && !Presen.is_presenter) {
+            ch.postMessage({ type: "state", page: Presen.page, step: Presen.step, steps: Presen.steps, version: Presen.version || 0 });
+        }
+    };
+    Presen.observe_channel = function () {
+        var ch = Presen.channel();
+        if (!ch) {
+            return;
+        }
+        ch.addEventListener("message", function (e) {
+            var m = e.data || {};
+            if (m.type === "hello") {
+                Presen.broadcast_state();
+            } else if (m.type === "go" && Presen.sections) {
+                if (m.cmd === "next") { Presen.next(); }
+                if (m.cmd === "prev") { Presen.prev(); }
+                if (m.cmd === "page") {
+                    Presen.page = Math.max(0, Math.min(m.page, Presen.sections.length - 1));
+                    Presen.step = 0;
+                    Presen.rewrite();
+                }
+            }
+        });
+    };
+    Presen.open_presenter = function () {
+        window.open(location.pathname + "?presenter" + location.hash, "presen5_presenter_" + location.pathname, "width=1280,height=800");
+    };
+    Presen.script_base = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "");
+
     // main.txt を取ってきて、先頭の "Format: ..." 行を見て formatter を決める
     Presen.fetch_data = function () {
         return fetch('main.txt', { cache: 'no-cache' }) // GitHub Pages は max-age=600 なので、更新がすぐ見えるよう毎回確認する
@@ -537,6 +662,7 @@
             Presen.init_title();
             Presen.page = Math.max(0, Math.min(Presen.page, Presen.sections.length - 1));
             Presen.format_cache = [];
+            Presen.version = (Presen.version || 0) + 1; // 発表者ビューにも読み直してもらう
             Presen.rewrite();
             document.getElementById("total_page").innerHTML = Presen.sections.length;
         }).catch(function (e) {
@@ -545,6 +671,18 @@
     };
 
     document.addEventListener("DOMContentLoaded", function () {
+        if (/(^\?|&)presenter(&|=|$)/.test(location.search)) {
+            // 発表者ビュー: presenter.js / presenter.css を読み込んで、スライドの代わりに出す
+            Presen.is_presenter = true;
+            var css = document.createElement("link");
+            css.rel = "stylesheet";
+            css.href = Presen.script_base + "presenter.css";
+            document.head.appendChild(css);
+            var js = document.createElement("script");
+            js.src = Presen.script_base + "presenter.js";
+            document.body.appendChild(js);
+            return;
+        }
         Presen.fetch_data().then(function (d) {
             try {
                 Presen.init(d.formatter, d.text);
@@ -552,6 +690,8 @@
                 alert(e);
             }
         });
+        Presen.observe_channel();
+        Presen.observe_presenter_button();
     
         document.body.classList.add('takahashi');
     

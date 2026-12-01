@@ -1,0 +1,219 @@
+/* presen5 の発表者ビュー（presenter.js）用 */
+
+html, body {
+    height: 100%;
+    margin: 0;
+    background: #1d2125;
+    color: #e8eaed;
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+#pv {
+    --pace: #6b7280;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 10px;
+}
+
+/* ペースの色。遠目でも分かるように、上の帯全体をこの色にする */
+#pv[data-pace="ok"]     { --pace: #1f9d55; }
+#pv[data-pace="early1"] { --pace: #2b8a9e; }
+#pv[data-pace="early2"] { --pace: #2563eb; }
+#pv[data-pace="late1"]  { --pace: #c9a400; }
+#pv[data-pace="late2"]  { --pace: #e8590c; }
+#pv[data-pace="late3"]  { --pace: #d62828; }
+
+#pv_top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+}
+#pv_pace {
+    background: var(--pace);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: background .4s;
+}
+#pv_pace_label {
+    font-size: 56px;
+    font-weight: bold;
+    line-height: 1.15;
+}
+#pv[data-pace="late3"] #pv_pace_label {
+    animation: pv_blink 1s steps(2, start) infinite;
+}
+@keyframes pv_blink {
+    to { opacity: .55; }
+}
+#pv_pace_detail {
+    font-size: 20px;
+    opacity: .95;
+}
+
+#pv_clock {
+    background: #2a2f35;
+    border-radius: 10px;
+    padding: 8px 18px;
+    text-align: right;
+    min-width: 320px;
+}
+#pv_elapsed {
+    font-size: 56px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+#pv_clock_sub {
+    font-size: 16px;
+    color: #b8bec6;
+}
+#pv_timer {
+    margin-top: 4px;
+    font-size: 14px;
+    padding: 2px 10px;
+    border-radius: 5px;
+    border: 1px solid #6b7280;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* 帯グラフ: 章の区切り・経過時間（塗り）・いまのスライドの予定の位置（白い縦線） */
+#pv_track {
+    position: relative;
+    height: 22px;
+    background: #2a2f35;
+    border-radius: 6px;
+    overflow: hidden;
+}
+#pv_track_segments .pv_seg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #4b5563;
+}
+#pv_track_fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: var(--pace);
+    opacity: .55;
+}
+#pv_track_here {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 4px;
+    margin-left: -2px;
+    background: #fff;
+}
+
+#pv_main {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 12px;
+    min-height: 0;
+}
+#pv_side {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    min-height: 0;
+}
+.pv_box {
+    background: #2a2f35;
+    border-radius: 10px;
+    padding: 8px 12px;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.pv_caption {
+    font-size: 14px;
+    color: #b8bec6;
+    margin-bottom: 4px;
+}
+
+/* スライドのプレビュー（presen5.css の .preview_topics を上書き） */
+#pv .preview_topics {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f6f6f6;
+    color: #333;
+    font-family: "ProfontX", "Lora", Georgia, "Times New Roman", Times, serif;
+}
+#pv_current { font-size: 30px; }
+#pv_next { font-size: 18px; }
+#pv .preview_topics img { max-width: 100%; max-height: 40vh; }
+#pv .preview_topics ul li { margin-bottom: .3em; }
+#pv .preview_topics h3 { padding: .2em; }
+#pv .preview_topics pre { font-size: .55em !important; white-space: pre-wrap; }
+#pv .preview_topics .step_hidden { visibility: visible; }
+#pv .preview_topics .pv_dim { opacity: .3; }
+#pv .preview_topics .en { font-size: 45%; }
+#pv .pv_iframe {
+    margin: .5em auto;
+    padding: 1.5em;
+    border: 2px dashed #999;
+    color: #666;
+    font-size: 60%;
+}
+#pv .pv_end { color: #999; }
+
+#pv_notes {
+    flex: 1;
+    overflow: auto;
+    font-size: 18px;
+    line-height: 1.5;
+}
+.pv_note {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: .6em;
+}
+.pv_none {
+    color: #8b929b;
+}
+
+#pv_chapters {
+    max-height: 24vh;
+    overflow: auto;
+}
+#pv_chapters table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+#pv_chapters th {
+    text-align: left;
+    color: #8b929b;
+    font-weight: normal;
+}
+#pv_chapters td, #pv_chapters th {
+    padding: 2px 8px;
+}
+#pv_chapters .pv_t, #pv_chapters .pv_num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+#pv_chapters .pv_num { text-align: right; }
+#pv_chapters .pv_sub { color: #8b929b; font-size: 12px; }
+#pv_chapters tr.pv_done { color: #6b7280; }
+#pv_chapters tr.pv_now { background: var(--pace); color: #fff; }
+#pv_chapters tr.pv_now .pv_sub { color: #eee; }
+
+#pv_help {
+    font-size: 12px;
+    color: #6b7280;
+}
