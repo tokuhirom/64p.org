@@ -2,7 +2,7 @@
 
 [IM2026](https://github.com/mamorlis/chaime/wiki/IM2026) （2026-12-27）のトーク（10分）。
 
-- `main.txt` — スライド本体（presen5 の Hatena 記法）。数字の出典と計測条件は、各スライドの `<!-- -->` に書いてある（発表者ビューにメモとして出る）
+- `main.txt` — スライド本体（presen5 の Hatena 記法）
 - `index.html` — presen5 のビューア
 
 ## 発表時
