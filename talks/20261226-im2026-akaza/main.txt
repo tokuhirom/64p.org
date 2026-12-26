@@ -10,6 +10,10 @@ tokuhirom
 数字は akaza リポジトリの docs/src/roadmap.md（2026-12-24 時点）と ADR 0016 から。
 -->
 ----
+tokuhirom
+→ ウェブサービスを作る仕事をしてた
+→ 最近は、クラウドを作る仕事をしてる
+----
 akaza
 → Rust で書いた、かな漢字変換エンジンと IME
 → Linux / macOS / Windows
