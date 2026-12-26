@@ -1,4 +1,4 @@
-# akaza - それでも統計的かな漢字変換を選ぶ理由
+# akaza - 統計的かな漢字変換を選ぶ理由
 
 [IM2026](https://github.com/mamorlis/chaime/wiki/IM2026) （2026-12-27）のトーク（10分）。
 
