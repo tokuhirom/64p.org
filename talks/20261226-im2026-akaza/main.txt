@@ -73,6 +73,8 @@ Mozc でいいのでは？
 ----
 2026年、新しい IME の多くが
 小型のニューラルモデルを積んでいる
+→ しかも AI を使えば、Mozc のモデルとかで、一瞬で IME を作れる
+→ ……と言われてる時代
 <!-- docs/src/internals/notes/oss-ime-trends-2026-12.md。azooKey (Zenzai)、Karukan、Setsuna IME、iroha など -->
 ----
 ベンチのスコアでは、負けてます
