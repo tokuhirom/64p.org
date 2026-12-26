@@ -12,12 +12,13 @@
         :is(#topics, .print_topics, .preview_topics) > .step > span {
             display: inline-block;
             max-width: 100%;
-        }
-        :is(#topics, .print_topics, .preview_topics) :is(span, h3, .list) {
             text-wrap: balance;
             word-break: auto-phrase;
         }
-        :is(#topics, .print_topics, .preview_topics) .list { text-wrap: wrap; }
+        :is(#topics, .print_topics, .preview_topics) h3 { text-wrap: balance; word-break: auto-phrase; }
+        :is(#topics, .print_topics, .preview_topics) .list { word-break: auto-phrase; }
+        /* PDF のページ番号を読める大きさにする */
+        #print_slides .print_page_number { font-size: 36px; color: #666; }
     </style>
 </head>
 <body>
