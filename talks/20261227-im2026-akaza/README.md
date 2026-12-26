@@ -17,11 +17,11 @@ python3 -m http.server 8000
 
 ## 誤変換の例の確認
 
-「ねこをかう」の例は akaza v2026.1226.0 の配布モデルと SKK-JISYO.L で確認した。「学習させれば直る」は、libakaza の `learn` で「猫/を/飼う」を1回学習させ、次の変換が直ることを確認した（学習データなしと、先に100・1,000・3,000文を学習させた状態の4通り）。「今日は暑い」「本は厚い」も同じやり方で、skip-bigram の重みが 0.2（既定値）と 0 の場合を比べた。モデルを更新すると変わるので、発表前に確かめる。
+「ほんはあつい」「きょうはあつい」の例は akaza v2026.1226.0 の配布モデルと SKK-JISYO.L で確認した。「1回ずつ学習させれば、両方覚えられる」は、libakaza の `learn` で「今日/は/暑い」「本/は/厚い」を1回ずつ学習させ、次の変換が両方正しくなることを確認した（学習データなしと、先に1,000・3,000文を学習させた状態の3通り）。skip-bigram の重みが 0.2（既定値）と 0 の場合を比べている。モデルを更新すると変わるので、発表前に確かめる。
 
 ```sh
-akaza-data check -n 2 -f json --eucjp-dict /path/to/SKK-JISYO.L --model-dir /path/to/akaza-default-model ねこをかう
-akaza-data dump-bigram-dict unigram.model bigram.model | grep -E 'を/を (買う|飼う)/かう$'
+akaza-data check -n 3 -f json --eucjp-dict /path/to/SKK-JISYO.L --model-dir /path/to/akaza-default-model ほんはあつい
+akaza-data dump-bigram-dict unigram.model bigram.model | grep -E 'は/は (暑い|厚い|熱い)/あつい$'
 ```
 
 ## レイアウト検査
