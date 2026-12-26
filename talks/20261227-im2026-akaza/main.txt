@@ -8,7 +8,7 @@ tokuhirom
 10分。時間の予定は各章の最初のスライドの @time に書いてある（発表者ビュー: s キー）。
 mutsu のトーク（40分）の予定と同じペース（1枚 約11秒、1分 約215字）で割り付けて、9:00〜9:30 に終わる。
 このあとの発表者も聴講者も、NLP や機械学習の専門家。「自分はこう思う」「自分にはこれが合う」という話し方で通す。
-数字は akaza リポジトリの docs/src/roadmap.md（2026-12-24 時点）と ADR 0016 から。
+変換の速さの数字は、akaza リポジトリの docs/src/roadmap.md（2026-12-24 時点）から。
 -->
 ----
 tokuhirom
@@ -87,16 +87,14 @@ Mozc は作れるんだ、って言われてた
 → ……とも言われてる時代
 <!-- docs/src/internals/notes/oss-ime-trends-2026-12.md。azooKey (Zenzai)、Karukan、Setsuna IME、iroha など -->
 ----
-ベンチのスコアでは、負けてます
-<div style="font-size:60%; font-weight:normal;">AJIMEE-Bench: zenz 85.0% / akaza 68.5%</div>
-→ わかったうえで、**あえて**統計でやってます
-<!-- 第1候補が正解と完全一致した割合。akaza は v2026.1223.0、zenz は zenz-v3.2-small で Jasmine のモデルカードの値。条件は完全には揃っていない。https://huggingface.co/pakutoma/jasmine-conversion -->
+それでも、**あえて**
+統計でやってます
 ----
 大事にしてること
 - 学習に、納得感がある
 - 加減乗除だけで、理解できる
 - オープンなものだけで、作り直せる
-<!-- この発表の3本柱。ベンチの点数とは別のものさしの話、と口で言う -->
+<!-- この発表の3本柱 -->
 ----
 *学習の<br>納得感
 @time 3:35 学習の納得感
