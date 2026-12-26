@@ -1,4 +1,4 @@
-akaza - それでも統計的かな漢字変換を選ぶ理由
+akaza - それでも<span style="white-space:nowrap;">統計的かな漢字変換</span>を選ぶ理由
 <div style="text-align:right; font-size: 50%;">
 IM2026
 tokuhirom
@@ -18,7 +18,7 @@ tokuhirom
 <!-- 読むのは上の大きい2行だけ。下の小さい字は読まない。出典: 64p.org のトップページ、GitHub の tokuhirom の公開リポジトリ、talks/ のディレクトリ数（このトークを除いて数える） -->
 ----
 akaza
-→ Rust で書いた、かな漢字変換エンジンと IME
+→ Rust で書いた、<span style="white-space:nowrap;">かな漢字変換エンジン</span>と IME
 → Linux / macOS / Windows
 <!-- Linux は IBus と fcitx5。README.md、mac-akaza、akaza-ime -->
 ----
@@ -113,7 +113,7 @@ SKK のロジックを理解してる
 → だから、先に漢字を開いたり、表現を変えたりできる
 ----
 高性能なモデルは、すごい
-→ ただ、たまに思いもよらない変換が出ると
+→ ただ、たまに<span style="white-space:nowrap;">思いもよらない</span>変換が出ると
 → 僕は、どう付き合えばいいか迷っちゃう
 → 仕組みがわかって、手で制御できるほうが
 → **僕は、不快感が少ない**

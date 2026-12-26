@@ -1,11 +1,24 @@
 <!doctype html>
-<html>
+<html lang="ja">
 <head>
     <meta http-equiv="content-type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>akaza - それでも統計的かな漢字変換を選ぶ理由</title>
     <link href="../assets/presen5/presen5.css" rel="stylesheet" type="text/css" media="all" />
     <link href="../assets/presen5/fit.css" rel="stylesheet" type="text/css" media="all" />
+    <style>
+        /* 長い行は、文節の切れ目で、長さが揃うように折り返す（最後の1文字だけ次の行に落ちないように） */
+        :is(#topics, .print_topics, .preview_topics) > span:not(.step),
+        :is(#topics, .print_topics, .preview_topics) > .step > span {
+            display: inline-block;
+            max-width: 100%;
+        }
+        :is(#topics, .print_topics, .preview_topics) :is(span, h3, .list) {
+            text-wrap: balance;
+            word-break: auto-phrase;
+        }
+        :is(#topics, .print_topics, .preview_topics) .list { text-wrap: wrap; }
+    </style>
 </head>
 <body>
     <div id="container">
