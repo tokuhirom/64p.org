@@ -11,8 +11,10 @@ tokuhirom
 -->
 ----
 tokuhirom
-→ ウェブサービスを作る仕事をしてた
-→ 最近は、クラウドを作る仕事をしてる
+<strong>ウェブサービス</strong>を作る仕事をしてた
+最近は、**クラウド**を作る仕事をしてる
+<div style="font-size:45%; font-weight:normal; color:#666; line-height:1.5; margin-top:0.8em;"><span style="white-space:nowrap;">Perl の人（CPAN: TOKUHIROM）</span> ／ <span style="white-space:nowrap;">Perl / Kotlin / Java / Rust</span> ／ <span style="white-space:nowrap;">2006年から発表スライド 87本</span> ／ <span style="white-space:nowrap;">plenv</span> ／ <span style="white-space:nowrap;">Amon2</span> ／ <span style="white-space:nowrap;">Furl</span> ／ <span style="white-space:nowrap;">Minilla</span> ／ <span style="white-space:nowrap;">Test::TCP</span> ／ <span style="white-space:nowrap;">SQL::Maker</span> ／ <span style="white-space:nowrap;">Daiku</span> ／ <span style="white-space:nowrap;">cpan-outdated</span> ／ <span style="white-space:nowrap;">mobirc</span> ／ <span style="white-space:nowrap;">node-perl</span> ／ <span style="white-space:nowrap;">avans（Java 8 の WAF）</span> ／ <span style="white-space:nowrap;">dcv（docker-compose の TUI）</span> ／ <span style="white-space:nowrap;">git-xlsx-textconv</span> ／ <span style="white-space:nowrap;">mdroll</span> ／ <span style="white-space:nowrap;">mutsu（Raku を Rust で）</span> ／ <span style="white-space:nowrap;">jawiki-kana-kanji-dict</span> ／ <span style="white-space:nowrap;">akaza</span> ／ <span style="white-space:nowrap;">blog.64p.org</span></div>
+<!-- 読むのは上の大きい2行だけ。下の小さい字は読まない。出典: 64p.org のトップページ、GitHub の tokuhirom の公開リポジトリ、talks/ のディレクトリ数（このトークを除いて数える） -->
 ----
 akaza
 → Rust で書いた、かな漢字変換エンジンと IME
