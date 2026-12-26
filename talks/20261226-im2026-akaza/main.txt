@@ -28,6 +28,7 @@ akaza
 『日本語入力を支える技術』
 <div style="font-size:60%; font-weight:normal;">徳永拓之 著（WEB+DB PRESS plus）</div>
 → coding agent がない時代に、読みながら作った
+→ 最近は、AI の力を借りて改善してる
 <!-- 副題「変わり続けるコンピュータと言葉の世界」、ISBN 978-4774149936。README の THANKS TO:「この本がなかったら実装しようと思わなかったと思います」 -->
 ----
 *なぜ作るのか
