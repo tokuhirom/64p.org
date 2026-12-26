@@ -199,7 +199,3 @@ GPU もいらない
 → そのほうが、人間がアジャストできる
 → そういう IME を作ってます
 <!-- 「ねこをかう」の後の決め台詞をもう一度。ここで締める -->
-----
-いじってみてください
-[github.com/akaza-im/akaza](https://github.com/akaza-im/akaza)
-@time 9:40
