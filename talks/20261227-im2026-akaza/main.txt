@@ -5,18 +5,18 @@ tokuhirom
 </div>
 @duration 10
 ----
-tokuhirom
-<strong>ウェブサービス</strong>を作る仕事をしてた
-最近は、**クラウド**を作る仕事をしてる
-<div style="font-size:45%; font-weight:normal; color:#666; line-height:1.5; margin-top:0.8em;"><span style="white-space:nowrap;">Perl の人（CPAN: TOKUHIROM）</span> ／ <span style="white-space:nowrap;">Perl / Kotlin / Java / Rust</span> ／ <span style="white-space:nowrap;">2006年から発表スライド 87本</span> ／ <span style="white-space:nowrap;">plenv</span> ／ <span style="white-space:nowrap;">Amon2</span> ／ <span style="white-space:nowrap;">Furl</span> ／ <span style="white-space:nowrap;">Minilla</span> ／ <span style="white-space:nowrap;">Test::TCP</span> ／ <span style="white-space:nowrap;">SQL::Maker</span> ／ <span style="white-space:nowrap;">Daiku</span> ／ <span style="white-space:nowrap;">cpan-outdated</span> ／ <span style="white-space:nowrap;">mobirc</span> ／ <span style="white-space:nowrap;">node-perl</span> ／ <span style="white-space:nowrap;">avans（Java 8 の WAF）</span> ／ <span style="white-space:nowrap;">dcv（docker-compose の TUI）</span> ／ <span style="white-space:nowrap;">git-xlsx-textconv</span> ／ <span style="white-space:nowrap;">mdroll</span> ／ <span style="white-space:nowrap;">mutsu（Raku を Rust で）</span> ／ <span style="white-space:nowrap;">jawiki-kana-kanji-dict</span> ／ <span style="white-space:nowrap;">akaza</span> ／ <span style="white-space:nowrap;">blog.64p.org</span></div>
+<a href="https://github.com/tokuhirom/qmk-onemoretime">qmk-onemoretime</a>
+→ masui san の dynamic macro を qmk のファームウェアで入れたい
+<a href="https://github.com/tokuhirom/jawiki-kana-kanji-dict">jawiki-kana-kanji-dict</a>
+→ wikipedia から skk の辞書をつくるやつ
 ----
 akaza
 → Rust で書いた、<span style="white-space:nowrap;">かな漢字変換エンジン</span>と IME
-→ Linux / macOS / Windows
+→ Linux(ibus, fcitx) / macOS / Windows
 ----
 方式は、統計的かな漢字変換
 → unigram + bigram + skip-bigram
-→ スコアを足して、ビタビで選ぶ
+→ 富豪的に。。
 ----
 *なぜ作ったのか
 @time 0:50 なぜ作ったのか
@@ -50,12 +50,13 @@ IME は作れないんだ！って言われてた
 → coding agent がない時代に、読みながら作った
 → 最近は、AI の力を借りて改善してる
 ----
-自然言語処理にも、機械学習にも
-詳しくない僕でも、IME は作れる
-→ それを示したくて、やってます
+ロジックは本の通りに実装したらできた
+→ 自然言語処理にも、機械学習にも詳しくない僕でも、IME は作れる
+----
+IMKit とか fcitx との繋ぎ込みが辛くて。。
 ----
 今は AI があるから
-誰でも作れるんですけどね
+誰でも作れるっぽいんですけど。
 → **言語資源**さえあれば
 ----
 僕が良いと思うものを
@@ -83,6 +84,8 @@ SKK のロジックを理解してる
 → どの入力で、どの変換が最上位に出るか、わかる
 → だから、候補が複数あるものは、開きたくなる
 → 少なくとも、僕は
+----
+→ 諸説あり
 ----
 仕組みがわかって
 手で制御できるほうが
@@ -140,12 +143,8 @@ SKK に近いラインを狙ってる
 変換に、品詞は出てこない
 → 名詞とか動詞とかは、見てない
 ----
-言語学的な議論は
-僕には、めんどくさい
-→ 数えるだけで済む作りにしてる
-----
 雑なロジックだけど
-→ まーまー、現実的にはうまく動くやろ
+→ まーまー、現実的にはうまく動くでしょ
 → って感じで組んでます
 ----
 で、実際に自分で使ってて
@@ -163,7 +162,13 @@ SKK に近いラインを狙ってる
 Vibrato + IPADIC でやると
 読みの間違いも、ある
 → 全体で見ると、そんなに気にならない
-→ ユーザー学習で補正されるから、ええやろ
+→ ユーザー学習で補正されるから、まぁ。
+----
+バージョンアップでモデルが変わって変換が変わると不評なことがある。
+→ ユーザーの学習をゴリゴリにきかせてるので、普段書いてる範囲ではたぶんかわらない。
+----
+ユーザーの入力する日本語のパターンは
+たかがしれてる。。と思う。
 ----
 それでも、変換を間違える文は
 → 正解の文を書いておいて
@@ -181,3 +186,7 @@ Vibrato + IPADIC でやると
 多少アホでも、**理解できるアホ**
 → それなら、人間がアジャストできる
 → そういう IME を作ってます
+----
+課題
+→ model をよくしようとするモチベーションがわかない。
+
