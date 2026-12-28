@@ -4,16 +4,12 @@
     
     var Presen = {
         start_time: new Date(),
-        init: function (formatter, data) {
-            this.formatter = formatter;
-            this.step = 0;
+        init: function (loaded) {
             this.steps = 0;
-            this.data = data;
-    
-            this.init_sections();
+            this.use_data(loaded);
             this.init_title();
             this.init_page();
-            this.format_cache = [];
+            this.step = this.saved_step(this.page);
             this.rewrite();
     
             document.getElementById("total_page").innerHTML = Presen.sections.length;
@@ -33,6 +29,20 @@
         },
         init_page: function () {
             this.page = this.page_from_hash();
+        },
+        // → 行の途中でページを再読み込みしても、同じところから続ける
+        save_step: function () {
+            try {
+                sessionStorage.setItem("presen5:step:" + this.talk_path(), this.page + ":" + this.step);
+            } catch (e) { /* sessionStorage が使えなくても動く */ }
+        },
+        saved_step: function (page) {
+            try {
+                var saved = (sessionStorage.getItem("presen5:step:" + this.talk_path()) || "").split(":");
+                return Number(saved[0]) === page ? Number(saved[1]) || 0 : 0;
+            } catch (e) {
+                return 0;
+            }
         },
         init_sections: function() {
             this.sections = this.data.split('\n----\n');
@@ -122,6 +132,7 @@
             document.querySelectorAll("#topics .step").forEach(function (el, i) {
                 el.classList.toggle("step_hidden", i >= step);
             });
+            Presen.save_step();
             Presen.broadcast_state();
         },
         two_column: function (i) {
@@ -591,6 +602,12 @@
 
     // 発表者ビュー（別ウィンドウ）との同期。同じ main.txt を開いている窓どうしで BroadcastChannel を使う
     // .../talk/ と .../talk/index.html を同じトークとして扱う
+    //
+    // - state (スライド → 発表者ビュー): いまのページ・ステップと、表示中の main.txt
+    // - hello (発表者ビュー → スライド): 状態がほしい。発表者ビューの main.txt も付ける
+    // - go    (発表者ビュー → スライド): ページ送り
+    // main.txt は窓ごとに読み込むので、片方だけ再読み込みすると中身が食い違うことがある。
+    // 中身を読み込んだ時刻 (loaded_at) と一緒に渡し合い、後から読み込んだほうに両方を揃える
     Presen.talk_path = function () {
         return location.pathname.replace(/index\.html$/, "");
     };
@@ -603,7 +620,7 @@
     Presen.broadcast_state = function () {
         var ch = Presen.channel();
         if (ch && !Presen.is_presenter) {
-            ch.postMessage({ type: "state", page: Presen.page, step: Presen.step, steps: Presen.steps, version: Presen.version || 0 });
+            ch.postMessage({ type: "state", page: Presen.page, step: Presen.step, steps: Presen.steps, loaded: Presen.loaded });
         }
     };
     Presen.observe_channel = function () {
@@ -613,9 +630,16 @@
         }
         ch.addEventListener("message", function (e) {
             var m = e.data || {};
+            if (!Presen.sections) {
+                return; // まだ main.txt を読み込み中。読み終わったら init が状態を送る
+            }
             if (m.type === "hello") {
-                Presen.broadcast_state();
-            } else if (m.type === "go" && Presen.sections) {
+                if (m.loaded && m.loaded.loaded_at > Presen.loaded.loaded_at) {
+                    Presen.replace_data(m.loaded);
+                } else {
+                    Presen.broadcast_state();
+                }
+            } else if (m.type === "go") {
                 if (m.cmd === "next") { Presen.next(); }
                 if (m.cmd === "prev") { Presen.prev(); }
                 if (m.cmd === "page") {
@@ -631,41 +655,49 @@
     };
     Presen.script_base = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "");
 
-    // main.txt を取ってきて、先頭の "Format: ..." 行を見て formatter を決める
+    // main.txt を取ってくる。loaded_at は、どちらの窓の中身が新しいかを比べるための時刻
     Presen.fetch_data = function () {
+        var loaded_at = Date.now();
         return fetch('main.txt', { cache: 'no-cache' }) // GitHub Pages は max-age=600 なので、更新がすぐ見えるよう毎回確認する
             .then(response => response.text())
-            .then(text => {
-                var formatter = Presen.Formatter.Hatena;
-                var matched = text.match(/^Format: \s*(.*)\n/);
-                if (matched) {
-                    var format = matched[1];
-                    formatter = Presen.Formatter[format];
-                    if (!formatter) {
-                        alert("Unknown format: " + format);
-                    }
-                    text = text.substr(matched[0].length);
-                }
-                return { formatter: formatter, text: text };
-            });
+            .then(text => ({ text: text, loaded_at: loaded_at }));
     };
 
-    // r キー: ページを開いたまま main.txt を読み直し、今のページ・ステップのまま描き直す
+    // fetch_data の結果（か、もう片方の窓から届いたもの）を使う。先頭の "Format: ..." 行を見て formatter を決める
+    Presen.use_data = function (loaded) {
+        var text = loaded.text;
+        var formatter = Presen.Formatter.Hatena;
+        var matched = text.match(/^Format: \s*(.*)\n/);
+        if (matched) {
+            var format = matched[1];
+            formatter = Presen.Formatter[format];
+            if (!formatter) {
+                alert("Unknown format: " + format);
+            }
+            text = text.substr(matched[0].length);
+        }
+        Presen.loaded = loaded;
+        Presen.formatter = formatter;
+        Presen.data = text;
+        Presen.init_sections();
+        Presen.format_cache = [];
+    };
+
+    // ページを開いたまま main.txt の中身を差し替え、今のページ・ステップのまま描き直す
+    Presen.replace_data = function (loaded) {
+        Presen.use_data(loaded);
+        Presen.init_title();
+        Presen.page = Math.max(0, Math.min(Presen.page, Presen.sections.length - 1));
+        Presen.rewrite(); // 発表者ビューにも新しい中身が届く
+        document.getElementById("total_page").innerHTML = Presen.sections.length;
+    };
+
+    // r キー: main.txt を読み直す
     Presen.reload_data = function () {
         if (!Presen.sections) {
             return;
         }
-        Presen.fetch_data().then(function (d) {
-            Presen.formatter = d.formatter;
-            Presen.data = d.text;
-            Presen.init_sections();
-            Presen.init_title();
-            Presen.page = Math.max(0, Math.min(Presen.page, Presen.sections.length - 1));
-            Presen.format_cache = [];
-            Presen.version = (Presen.version || 0) + 1; // 発表者ビューにも読み直してもらう
-            Presen.rewrite();
-            document.getElementById("total_page").innerHTML = Presen.sections.length;
-        }).catch(function (e) {
+        Presen.fetch_data().then(Presen.replace_data).catch(function (e) {
             alert(e);
         });
     };
@@ -685,7 +717,7 @@
         }
         Presen.fetch_data().then(function (d) {
             try {
-                Presen.init(d.formatter, d.text);
+                Presen.init(d);
             } catch(e) {
                 alert(e);
             }

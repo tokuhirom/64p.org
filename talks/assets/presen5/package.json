@@ -2,7 +2,8 @@
   "name": "presen5",
   "private": true,
   "scripts": {
-    "check:layout": "node check-layout.js"
+    "check:layout": "node check-layout.js",
+    "check:sync": "node check-sync.js"
   },
   "devDependencies": {
     "playwright": "1.65.1"
