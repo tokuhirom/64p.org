@@ -7,7 +7,7 @@
 (function () {
     "use strict";
     var P = window.Presen;
-    var state = { page: 0, step: 0, steps: 0, version: null };
+    var state = { page: 0, step: 0, steps: 0 };
     var STORE = "presen5:start:" + P.talk_path();
     var start = null; // タイマーを始めた時刻 (ms)。null なら止まっている
     var $ = function (id) { return document.getElementById(id); };
@@ -219,7 +219,7 @@
     // ページやステップが変わったときだけ描き直す
     var drawn = null;
     function draw_slides() {
-        var key = state.page + ":" + state.step + ":" + state.version;
+        var key = state.page + ":" + state.step;
         if (drawn === key) {
             return;
         }
@@ -241,39 +241,43 @@
             : '<div class="pv_none">（このスライドのメモは無し）</div>';
     }
 
-    function load() {
-        return P.fetch_data().then(function (d) {
-            P.formatter = d.formatter;
-            P.data = d.text;
-            P.init_sections();
-            P.format_cache = [];
-            drawn = null;
-            render_static();
-            draw_slides();
-            update();
-        });
+    function use(loaded) {
+        P.use_data(loaded);
+        drawn = null;
+        render_static();
+    }
+    function hello() {
+        if (ch) {
+            ch.postMessage({ type: "hello", loaded: P.loaded });
+        }
     }
 
     // スライドの窓から届く状態
     var ch = P.channel();
+    var synced = false; // スライドの窓から一度でも状態が届いたか
     if (ch) {
         ch.addEventListener("message", function (ev) {
             var m = ev.data || {};
             if (m.type !== "state") {
                 return;
             }
-            var reload = state.version !== null && m.version !== state.version;
-            if (!start && m.page > 0 && state.page === 0 && state.version !== null) {
+            if (!start && m.page > 0 && state.page === 0 && synced) {
                 start = Date.now(); // 1枚目から進めたら自動でタイマーを始める
                 save_start();
             }
-            state = { page: m.page, step: m.step, steps: m.steps, version: m.version };
-            if (reload) {
-                load();
-            } else if (P.sections) {
-                draw_slides();
-                update();
+            synced = true;
+            state = { page: m.page, step: m.step, steps: m.steps };
+            if (m.loaded && (!P.loaded || m.loaded.loaded_at >= P.loaded.loaded_at)) {
+                if (!P.loaded || m.loaded.text !== P.loaded.text) {
+                    use(m.loaded);
+                }
+                P.loaded = m.loaded;
+            } else if (m.loaded && m.loaded.text !== P.loaded.text) {
+                hello(); // こちらの main.txt のほうが新しいので、スライドの窓に渡す
+                return;  // 揃った状態がすぐ届くので、それを待って描く
             }
+            draw_slides();
+            update();
         });
     }
     function send(cmd) {
@@ -301,10 +305,14 @@
 
     // URL の #N（1 始まり）を最初のページにしておき、スライドの窓から本当の状態をもらう
     state.page = Math.max(0, (Number(location.hash.slice(1)) || 1) - 1);
-    load().then(function () {
-        if (ch) {
-            ch.postMessage({ type: "hello" });
+    P.fetch_data().then(function (loaded) {
+        // 読み込んでいる間に、スライドの窓からもっと新しいものが届いていたらそちらを使う
+        if (!P.loaded || loaded.loaded_at > P.loaded.loaded_at) {
+            use(loaded);
         }
+        draw_slides();
+        update();
+        hello();
     });
     setInterval(update, 250);
 })();
