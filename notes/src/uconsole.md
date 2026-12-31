@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31 20:57
-updated: 2026-12-31 20:57
+updated: 2026-12-31 21:19
 ---
 # uConsole (ClockworkPi)
 
@@ -43,7 +43,7 @@ updated: 2026-12-31 20:57
 
 ## 値段と納期
 
-- 直販のCM4 Lite版キットは129ドル。ただし商品ページの同梱リストではCM4が「Optional」で、129ドルにCM4が含まれるかは確認できなかった。購入画面のCoreの選択肢で確かめること。
+- 直販キットは、CM4なしで129ドル、CM4込みで249ドル (販売業者Atomic Creationsのブログによる、2026年9月時点)。公式の商品ページでは129ドルの表示と、CM4が「Optional」であることまで確認した。買うときは購入画面のCoreの選択肢で確かめること。
 - 2025年のレビューでは、CM4なしのキットを買って、CM4 Liteを別に用意していた。
 - 公式の納期目安は約90営業日。フォーラムでは、直販で約7〜9か月かかった報告が複数ある (2025年8〜10月の注文分など)。
 - 販売店やAliExpress経由で、数週間以内に届いた例もある。
@@ -58,6 +58,7 @@ updated: 2026-12-31 20:57
 
 - [uConsole - ClockworkPi](https://www.clockworkpi.com/uconsole)
 - [uConsole Kit RPI-CM4 Lite - ClockworkPi](https://www.clockworkpi.com/product-page/uconsole-kit-rpi-cm4-lite)
+- [Pocket computers - Atomic Creations](https://atomiccreations.co/blogs/news/pocket-computers)
 - [uConsole - Wikipedia](https://en.wikipedia.org/wiki/UConsole)
 - [ClockworkPi uConsole: 開封の儀と簡単レビュー - RemoteRoom](https://remoteroom.jp/diary/2023-07-17/)
 - [Weight Reduction of the uConsole - ClockworkPi forum](https://forum.clockworkpi.com/t/weight-reduction-of-the-uconsole/21676)
