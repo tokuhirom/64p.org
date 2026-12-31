@@ -1,6 +1,6 @@
 ---
 created: 2026-08-11 13:42
-updated: 2026-08-14 01:23
+updated: 2026-12-31 22:28
 ---
 # ランサムウェア
 
@@ -19,6 +19,10 @@ updated: 2026-08-14 01:23
 
 日本国内の事例では、VPN機器やリモートデスクトップ経由の侵入が感染経路の大半を占める。
 
+## 工場やインフラへの影響
+
+2021年の米国の燃料パイプラインの事案では、感染したのはIT側だったが、安全のために[[operational-technology|OT（制御システム）]]の一部を切り離し、操業が止まった。
+
 ## サービスとしてのランサムウェア（RaaS）
 
 LockBitなど一部の攻撃者集団は、ランサムウェア自体をサービスとして他の攻撃者に提供する「RaaS」の形態を取る。
@@ -33,4 +37,5 @@ LockBitなど一部の攻撃者集団は、ランサムウェア自体をサー�
 
 - [ランサムウェア - Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%A9%E3%83%B3%E3%82%B5%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2)
 - [ランサムウェアとは？攻撃手法や感染状況を図解と動画で解説 | トレンドマイクロ](https://www.trendmicro.com/ja_jp/security-intelligence/research-reports/threat-solution/ransomware.html)
+- [DarkSide Ransomware (AA21-131A) | CISA](https://www.cisa.gov/ncas/alerts/aa21-131a)
 - [#StopRansomware Guide | CISA](https://www.cisa.gov/stopransomware/ransomware-guide)
