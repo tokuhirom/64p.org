@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31 20:35
-updated: 2026-12-31 20:35
+updated: 2026-12-31 20:57
 ---
 # Cardputer (M5Stack)
 
@@ -24,6 +24,10 @@ M5StackのカードサイズESP32-S3端末。56キーのキーボードと1.14�
 ## [[cardputer-zero|Cardputer Zero]]との関係
 
 Zeroは同じ84×54mmの縦横サイズで、中身を[[raspberry-pi-compute-module-zero|Raspberry Pi CM0]]に替えたLinux機。後継というより別系統で、Cardputer用のファームウェアはそのままでは動かない。
+
+## [[pocket-keyboard-computers|キーボード付き携帯端末]]の中での位置づけ
+
+Advは81gで約30ドルと、軽さと安さが強み。単機能の道具向け。
 
 #hardware #m5stack #esp32
 

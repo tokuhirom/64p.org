@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31 20:35
-updated: 2026-12-31 20:35
+updated: 2026-12-31 20:57
 ---
 # Cardputer Zero (M5Stack CardputerZero)
 
@@ -90,6 +90,10 @@ GPU用に128MB確保されているため。`/boot/firmware/config.txt`の`gpu_m
 
 - **[[cardputer|Cardputer-Adv]]** — 約30ドル。すぐ起動し、単機能の道具に向く。
 - **Zero** — SSH、Python、カメラ、有線LAN、外部モニタなど、普通のLinuxとして使いたいとき向け。起動待ちと充電の手間は増える。
+
+## [[pocket-keyboard-computers|キーボード付き携帯端末]]の中での位置づけ
+
+97gと軽く、ポケットに入るLinux機。画面とメモリに余裕が欲しいなら[[uconsole|uConsole]] (約550g) 、電池もちを優先してマイコンで遊ぶなら[[picocalc|PicoCalc]] (約340g) が比較対象になる。
 
 #hardware #linux #m5stack #raspberry-pi
 
