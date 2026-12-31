@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31 20:57
-updated: 2026-12-31 20:57
+updated: 2026-12-31 21:27
 ---
 # PicoCalc (ClockworkPi)
 
@@ -34,9 +34,11 @@ USB電流計で0.42W (5.24V、0.08A) という購入者の計測がある。2600
 - MMBasicのほか、MicroPythonやC/C++ (Pico SDK) で開発できる。
 - PicoをLuckfox Lyraに差し替えてLinuxを動かす、コミュニティの試みもある。
 
-## 買い方
+## 日本での入手と技適
 
-公式直販の発送目安は約60日。送り先の輸入税は購入者負担。
+- 公式直販の発送目安は約60日で、輸入時の税は購入者負担。以前の目安が約30営業日だったころ、日本の購入者は52日で受け取っている。
+- 国内ではゲームガジェットが24,800円で受注している (在庫販売ではなく取り寄せ)。
+- 付属のPico 1 Hには無線がないので、技適は必要ない。Pico WHなど無線付きに差し替えるなら、その基板の技適を確かめること。
 
 ## [[pocket-keyboard-computers|キーボード付き携帯端末]]の中での位置づけ
 
@@ -53,3 +55,5 @@ Linuxを捨てる代わりに、すぐ起動して電池が長くもつ。BASIC�
 - [Dimensions of picocalc? - ClockworkPi forum](https://forum.clockworkpi.com/t/dimensions-of-picocalc/16442)
 - [PicoCalc 18650 battery advice? - ClockworkPi forum](https://forum.clockworkpi.com/t/picocalc-18650-battery-advice/16209?page=2)
 - [Luckfox Lyra on PicoCalc - ClockworkPi forum](https://forum.clockworkpi.com/t/luckfox-lyra-on-picocalc/16280)
+- [PicoCalc - ゲームガジェット](https://www.gamegadget.jp/product/1510)
+- [PicoCalc raspberry pi picoで動くハンドヘルドコンピュータ](https://sfnews42.com/picocalc/)

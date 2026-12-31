@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31 20:35
-updated: 2026-12-31 20:57
+updated: 2026-12-31 21:27
 ---
 # Cardputer (M5Stack)
 
@@ -25,6 +25,11 @@ M5StackのカードサイズESP32-S3端末。56キーのキーボードと1.14�
 
 Zeroは同じ84×54mmの縦横サイズで、中身を[[raspberry-pi-compute-module-zero|Raspberry Pi CM0]]に替えたLinux機。後継というより別系統で、Cardputer用のファームウェアはそのままでは動かない。
 
+## 日本での入手と技適
+
+- Advはスイッチサイエンスで6,336円、在庫100個以上 (2026-12-31時点)。マルツなども扱っている。
+- 技適番号は確認できていない。LoRaのCapを足す場合は、Capの認証も別に確かめること。
+
 ## [[pocket-keyboard-computers|キーボード付き携帯端末]]の中での位置づけ
 
 Advは81gで約30ドルと、軽さと安さが強み。単機能の道具向け。
@@ -37,3 +42,4 @@ Advは81gで約30ドルと、軽さと安さが強み。単機能の道具向け
 - [Cardputer v1.1 - M5Stack Docs](https://docs.m5stack.com/ja/core/Cardputer_v1.1)
 - [M5Stack Cardputer-Adv - CNX Software](https://www.cnx-software.com/2025/10/23/m5stack-cardputer-adv-esp32-s3-computer-gains-improved-antenna-larger-1750-mah-battery-es8311-audio-codec/)
 - [Cardputer ADV vs CardputerZero - Atomic Creations](https://atomiccreations.co/blogs/news/cardputer-adv-vs-cardputerzero)
+- [M5Stack Cardputer Adv - スイッチサイエンス](https://www.switch-science.com/products/10737)

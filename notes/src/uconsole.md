@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31 20:57
-updated: 2026-12-31 21:19
+updated: 2026-12-31 21:27
 ---
 # uConsole (ClockworkPi)
 
@@ -48,6 +48,14 @@ updated: 2026-12-31 21:19
 - 公式の納期目安は約90営業日。フォーラムでは、直販で約7〜9か月かかった報告が複数ある (2025年8〜10月の注文分など)。
 - 販売店やAliExpress経由で、数週間以内に届いた例もある。
 
+## 日本での入手と技適
+
+- 国内の正規取扱店は見つからなかった。直販から個人輸入する。
+- 日本の購入者の例では、本体とは別に、輸入時の税と手数料で2,500〜3,000円ほどかかっている。
+- 日本からの注文で、2023年11月に頼んで9か月以上かかった例がある。
+- 無線はCM4が担い、Raspberry PiはCM4の日本向け証明書を公開している。uConsoleとしての技適表示や、付属の高利得アンテナを含めた扱いは確認できていない。
+- 4G/LTEモジュールの技適も確認できていない。総務省の180日の特例制度はLTEが対象外なので、日本で使うならWi-Fi版が無難。
+
 ## [[pocket-keyboard-computers|キーボード付き携帯端末]]の中での位置づけ
 
 画面とメモリに余裕があり、小さなノートPCに近い使い方ができる。その分、重くて大きい。
@@ -68,3 +76,6 @@ updated: 2026-12-31 21:19
 - [Power consumption - ClockworkPi forum](https://forum.clockworkpi.com/t/power-consumption/17052)
 - [Increasing run-time - ClockworkPi forum](https://forum.clockworkpi.com/t/increasing-run-time/11316)
 - [Nearly 6 months later - ClockworkPi forum](https://forum.clockworkpi.com/t/nearly-6-months-later-still-no-updates-on-shipping/22373)
+- [uConsole - 05 - 関税？](https://obally.hatenablog.com/entry/2025/05/11/104103)
+- [uConsoleの話 - 久道秀作](https://note.com/kudoshusak/n/nf126fb7dcdf1)
+- [CM4の日本向け証明書 - Raspberry Pi](https://pip.raspberrypi.com/categories/642-japan)
