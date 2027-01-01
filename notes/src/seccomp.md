@@ -1,6 +1,6 @@
 ---
 created: 2026-08-12 17:52
-updated: 2026-08-16 07:44
+updated: 2027-01-02 08:52
 ---
 # seccomp
 
@@ -22,7 +22,7 @@ secure computing mode。Linuxカーネルの機能で、プロセスが発行で
 
 ## 採用例
 
-Chrome/Chromium のレンダラサンドボックス（seccomp-bpf の初期の代表的ユーザー）、Docker などのコンテナランタイム（デフォルトの seccomp プロファイルで危険なシステムコールを遮断）、systemd の `SystemCallFilter=`、Firefox、OpenSSH など。コンテナの文脈では、namespace や [[cgroups]] による分離と組み合わせて使われる。
+Chrome/Chromium のレンダラサンドボックス（seccomp-bpf の初期の代表的ユーザー）、Docker などのコンテナランタイム（デフォルトの seccomp プロファイルで危険なシステムコールを遮断）、systemd の `SystemCallFilter=`、Firefox、OpenSSH など。制限ではなくシステムコールの横取りに使う例もあり、[[pocketnt|PocketNT]]はWindowsのシステムコールを`SIGSYS`で受け取って自前で処理する。コンテナの文脈では、namespace や [[cgroups]] による分離と組み合わせて使われる。
 
 ## [[linux-privilege-mechanisms]]の中での位置づけ
 

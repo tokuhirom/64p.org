@@ -1,6 +1,6 @@
 ---
 created: 2026-08-17 18:25
-updated: 2026-08-17 18:25
+updated: 2027-01-02 08:52
 ---
 # Wine
 
@@ -21,6 +21,8 @@ Windowsアプリケーションを、Linux・macOS・BSDなどPOSIX互換OS上�
 ## 関連技術
 
 Valveの[[proton|Proton]]は、このWineをベースにDXVK・VKD3D-Proton・FAudioなどを組み合わせて構成されている。
+
+[[pocketnt|PocketNT]]は、APIではなくNTカーネルのシステムコールの層を自前で実装し、その上でMicrosoft純正のDLLを動かす。
 
 ## 出典
 
