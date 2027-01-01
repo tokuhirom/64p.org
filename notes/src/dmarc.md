@@ -1,6 +1,6 @@
 ---
 created: 2026-08-15 23:41
-updated: 2026-08-15 23:41
+updated: 2027-01-01 22:54
 ---
 # DMARC (Domain-based Message Authentication, Reporting & Conformance)
 
@@ -25,7 +25,7 @@ SPF・DKIMはどちらも「エンベロープFrom」や「署名ドメイン(d=
 
 2026年にDMARCの仕様が改訂され、RFC 7489を置き換える形でRFC 9989(コア仕様)・RFC 9990(集計レポート)・RFC 9991(失敗レポート)として公開された。これによりDMARCは長らくInformationalだった扱いから、初めてProposed Standard(標準化トラック)に格上げされた。主な変更点は以下。
 
-- **DNS Tree Walkアルゴリズム** — 組織ドメイン(Organizational Domain)の判定に、静的なPublic Suffix List(PSL)ではなく、DNSを動的に辿るアルゴリズムを採用。
+- **DNS Tree Walkアルゴリズム** — 組織ドメイン(Organizational Domain)の判定に、静的な[[public-suffix|Public Suffix List(PSL)]]ではなく、DNSを動的に辿るアルゴリズムを採用。
 - **npタグの新設** — サブドメインがDNS上にそもそも存在しない場合(NXDOMAIN)のポリシーを、通常の`sp=`(サブドメインポリシー)とは別に指定できるようになった。
 - **`pct=`/`rf=`/`ri=`タグの非推奨化**。
 - **間接メールフローへの配慮** — メーリングリストや転送を経由するメールに対して安易に`reject`を適用しないよう明記され、追加のコンテキスト([[arc-email|ARC]]など)がない場合は受信側が`quarantine`相当として扱うことが推奨されるようになった。
