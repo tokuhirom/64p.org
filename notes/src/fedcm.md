@@ -1,6 +1,6 @@
 ---
 created: 2026-08-15 17:14
-updated: 2026-08-15 17:14
+updated: 2027-01-01 22:42
 ---
 # FedCM (Federated Credential Management API)
 
@@ -8,7 +8,7 @@ updated: 2026-08-15 17:14
 
 ## 背景
 
-従来のフェデレーション認証（OAuth/OIDCベースの「〇〇でサインイン」ボタン）は、IdP（Identity Provider、認証情報を持つ側。例: Google）とRP（Relying Party、ログインを受け付けるサイト）間の連携にiframeやポップアップ、リダイレクト、サードパーティCookieを使っていた。ブラウザがサードパーティCookieを制限・廃止する流れの中で、これらの仕組みは動作しなくなる。FedCMはCookieに依存しない代替手段として設計された。
+従来のフェデレーション認証（OAuth/OIDCベースの「〇〇でサインイン」ボタン）は、IdP（Identity Provider、認証情報を持つ側。例: Google）とRP（Relying Party、ログインを受け付けるサイト）間の連携にiframeやポップアップ、リダイレクト、サードパーティCookieを使っていた。ブラウザが[[samesite-cookie|サードパーティCookie]]を制限・廃止する流れの中で、これらの仕組みは動作しなくなる。FedCMはCookieに依存しない代替手段として設計された。
 
 ## 仕組み
 
