@@ -1,6 +1,6 @@
 ---
 created: 2026-09-01 20:12
-updated: 2026-09-16 04:51
+updated: 2027-01-01 19:34
 ---
 # Orca
 
@@ -39,9 +39,15 @@ Chromiumベースのブラウザを内蔵していて、表示中のUI要素を�
 | 主眼 | タスクごとの環境隔離(worktree自動生成)と差分比較 | 常駐サーバーによるセッション永続化とペイン状態の可視化 |
 | リモート | SSHリモートworktree | SSH越しにそのまま使える。切断してもエージェントは走り続ける |
 
-ただしworktreeによる隔離については、herdr側もプラグインの[[herdr-plus|herdr plus]]でプロジェクトをworktreeとして開けるようになっており、差は縮まりつつある。
+ただしworktreeはherdr本体でも作成・管理でき、プラグインの[[herdr-plus|herdr plus]]を使えばタブ構成ごと開ける。この点の差は縮まっている。
+
+この表のherdrはターミナル版のこと。herdrにもGUIの[[herdr-desktop|デスクトップアプリ]]がある。
 
 「実装作業はOrca、サーバー上の長時間タスクはherdr」のような使い分けや、役割が重なるのでどちらか一方に寄せる、といった評価が見られる。ターミナル中心の運用ならherdr、Codex Desktop Appのような操作感を求めるならOrca、という整理がわかりやすい。
+
+## [[coding-agent-managers|エージェント管理ツール]]の中での位置づけ
+
+worktreeによる隔離と差分の見比べを中心に置いたGUI。同じくworktreeと差分確認を備える[[t3-code|T3 Code]]が近い。T3 Codeは共通のチャット画面で操作するのに対し、Orcaはチャット画面と生のCLIを行き来できる。
 
 #ai-agent #claude-code #git
 

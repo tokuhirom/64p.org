@@ -1,6 +1,6 @@
 ---
 created: 2026-09-16 04:51
-updated: 2026-09-22 00:15
+updated: 2027-01-01 19:34
 ---
 # herdr plus
 
@@ -66,7 +66,7 @@ value = "herdr-plus"
 
 herdr本体はマルチプレクサとしての役割に絞り、周辺機能は[[herdr-plugins|プラグイン機構]]に出す設計になっている。ペイン内にブラウザを出す[[herdr-browser]]と同じく、herdr plusもその一つ。
 
-特に効くのがworktree連携で、[[orca|Orca]]との比較で「herdrはセッション永続化が主眼、Orcaはタスクごとのworktree自動生成による環境隔離が主眼」と整理される差分を、本体の機能追加ではなくプラグイン側から埋めにきている格好になる。エージェントを並列で走らせると各タスクを別worktreeに隔離したい要求は必ず出るので、そこがプラグインで足せる。
+特に効くのがworktree連携で、[[orca|Orca]]との比較で「herdrはセッション永続化が主眼、Orcaはタスクごとのworktree自動生成による環境隔離が主眼」と整理される差分を、プラグイン側からも埋めにきている格好になる。worktreeの作成・管理自体はherdr本体でもできるので、herdr plusが足しているのは、worktreeを開くと同時に所定のタブ構成を立ち上げる部分。
 
 なおherdr本体はRust製だが、herdr plusはGo製(Windowsでビルドする場合はGoツールチェーンがPATHに必要)。プラグインは別バイナリとして動くため、実装言語は本体と揃っていなくてよい。
 
@@ -77,4 +77,5 @@ herdr本体はマルチプレクサとしての役割に絞り、周辺機能は
 - [herdr plus — Supercharge herdr.](https://herdrplus.com/)
 - [herdr plus ドキュメント](https://herdrplus.com/docs/)
 - [GitHub - cloudmanic/herdr-plus](https://github.com/cloudmanic/herdr-plus)
+- [Configuration | herdr](https://herdr.dev/docs/configuration/)
 - [Plugins | herdr](https://herdr.dev/docs/plugins/)
