@@ -1,6 +1,6 @@
 ---
 created: 2027-01-02 08:52
-updated: 2027-01-02 08:52
+updated: 2027-01-02 09:00
 ---
 # PocketNT
 
@@ -8,7 +8,7 @@ Windowsのプログラムを、仮想マシンもrootもなしでAndroid上で�
 
 - リポジトリ: [everettjf/PocketNT](https://github.com/everettjf/PocketNT) — GPL-3.0。名称とアイコンには追加条項があり、フォークは別の名前にする必要がある
 - 最初の公開版0.1.0は2026-12-25。以下は2027-01-02時点のドキュメント(0.6.3まで)に基づく。更新が速いので細部は変わりやすい
-- 着想元は、iOSをAndroid上で動かす[iDroid](https://github.com/tiann/iDroid)。こちらもXNUカーネルの代役を立てる方式
+- 着想元は、iOSをAndroid上で動かす[[idroid|iDroid]]。こちらもXNUカーネルの代役を立てる方式
 
 ## Wineとの違い
 
@@ -39,9 +39,9 @@ flowchart TB
 
 ## x64と32bitのプログラム
 
-ARM64のプログラムはCPUで直接動く。x64(0.2.0から)と32bit x86(0.2.5から)は翻訳が必要だが、PocketNT自身は翻訳器を持たない。Windows 11 for Armに付属する翻訳器**Prism**(`xtajit64.dll` / `xtajit.dll`)をそのまま動かし、本来Windowsカーネルが受け持つ補助だけを肩代わりする。
+ARM64のプログラムはCPUで直接動く。x64(0.2.0から)と32bit x86(0.2.5から)は翻訳が必要だが、PocketNT自身は翻訳器を持たない。Windows 11 for Armに付属する翻訳器[[windows-prism|Prism]](`xtajit64.dll` / `xtajit.dll`)をそのまま動かし、本来Windowsカーネルが受け持つ補助だけを肩代わりする。
 
-x64プロセスでも、システムDLLはARM64EC(x64から呼べるARM64コード)として動くので、翻訳されるのはプログラム本体のコードだけ。
+x64プロセスでも、システムDLLは[[arm64ec|Arm64EC]](x64から呼べるARM64コード)として動くので、翻訳されるのはプログラム本体のコードだけ。
 
 ## 対応環境
 
