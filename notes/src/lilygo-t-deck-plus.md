@@ -1,10 +1,10 @@
 ---
 created: 2026-12-31 21:27
-updated: 2026-12-31 21:27
+updated: 2027-01-02 21:33
 ---
 # LILYGO T-Deck Plus
 
-ESP32-S3にキーボード、2.8インチのタッチ画面、LoRa、GPSを載せた端末。スマホなしで、LoRaのメッシュ通信Meshtasticのメッセージを送受信する用途が中心。ケースと電池のない素の版はT-Deck。
+ESP32-S3にキーボード、2.8インチのタッチ画面、LoRa、GPSを載せた端末。スマホなしで、LoRaのメッシュ通信Meshtasticのメッセージを送受信する用途が中心。ケースと電池のない素の版はT-Deck、画面が電子ペーパーの版は[[lilygo-t-deck-pro|T-Deck Pro]]。
 
 ## スペック
 

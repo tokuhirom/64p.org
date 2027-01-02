@@ -1,10 +1,10 @@
 ---
 created: 2026-12-31 20:57
-updated: 2026-12-31 21:27
+updated: 2027-01-02 21:33
 ---
 # キーボード付き携帯端末の比較 (Cardputer / uConsole / PocketTerm35 など)
 
-物理キーボード付きで持ち歩ける、ホビー向け小型端末の見取り図。2026-12-31時点。
+物理キーボード付きで持ち歩ける、ホビー向け小型端末の見取り図。2026-12-31時点 (T-Deck ProとPocketMageは2027-01-02)。
 
 ## Linux機
 
@@ -24,6 +24,8 @@ updated: 2026-12-31 21:27
 | [[cardputer|Cardputer-Adv]] | **81g** | 約10〜12時間 (計算値) | 1.14型 240×135 | ESP32-S3 | 約30ドル |
 | [[lilygo-t-deck-plus|T-Deck Plus]] | **約153g** | 約12時間、多用すると1日に1〜2回充電 | 2.8型 320×240 | ESP32-S3 + LoRa、GPS | 約77ドル |
 | [[lilygo-t-lora-pager|T-LoRa Pager]] | **未確認** | 約18時間 (画面消灯中心)、使い続けると5〜10時間 | 2.33型 480×222 | ESP32-S3 + LoRa、GPS、NFC | 約92ドル |
+| [[lilygo-t-deck-pro|T-Deck Pro]] | **未確認** | 未確認 | 3.1型 320×240 電子ペーパー | ESP32-S3 + LoRa、GPS | 約85〜103ドル |
+| [[pocketmage|PocketMage]] | **未確認** | 約7日 (公称、出荷前) | 3.1型 320×240 電子ペーパー + 有機EL | ESP32-S3 | キット185ドル、完成品235ドル |
 | [[picocalc|PicoCalc]] | **約340g** | 約2日 (計算値) | 4型 320×320 | Raspberry Pi Pico | 89ドル |
 
 ## 日本での買いやすさと技適
@@ -37,6 +39,8 @@ updated: 2026-12-31 21:27
 | PicoCalc | △ ゲームガジェットで24,800円 (取り寄せ)、または直販 | 無線なしのPico Hなら不要 |
 | Cardputer Zero | △ 国内代理店の販売は未確認 | あり (020-260249) |
 | HackberryPi CM5 | △ Elecrowから個人輸入。CM5も別に用意 | CM5はあり (020-250058)。端末の表示は未確認 |
+| T-Deck Pro | △ 公式直販は売り切れ。国内店は未確認 | あり (211-250704)。4Gは認証書に載っていない |
+| PocketMage | △ 2027年3月末から発送予定 | 確認できず |
 | uConsole | △ 直販から個人輸入。数か月かかった報告が多い | CM4の証明書はある。端末の表示と4G版は未確認 |
 | MNT Pocket Reform | △ ベルリンの直販。日本への発送条件は未確認 | 確認できず |
 | Mecha Comet | × 未出荷の予約販売 | 確認できず |
@@ -64,6 +68,7 @@ updated: 2026-12-31 21:27
 - **小型ノートPCとして使う** — [[mnt-pocket-reform|MNT Pocket Reform]]。
 - **電池を気にせずプログラミングで遊ぶ** — [[picocalc|PicoCalc]]。
 - **LoRaでメッシュ通信をする** — [[lilygo-t-deck-plus|T-Deck Plus]]。
+- **電子ペーパーの画面で使う** — [[lilygo-t-deck-pro|T-Deck Pro]]か[[pocketmage|PocketMage]]。キーボードなしの機種も含めた比較は[[e-paper-microcontroller-devices|電子ペーパー付きマイコン端末の比較]]。
 
 いま買えるLinux機は、どれも電池が数時間以内。長くもたせたいならマイコン機になる。
 
