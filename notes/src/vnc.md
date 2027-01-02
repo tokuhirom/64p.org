@@ -1,6 +1,6 @@
 ---
 created: 2026-08-11 07:38
-updated: 2026-08-11 07:38
+updated: 2027-01-02 20:07
 ---
 # VNC
 
@@ -20,6 +20,11 @@ Virtual Network Computing。[[rfb]]プロトコルを使い、ネットワーク
 - オリジナル実装はGPLでオープンソース公開された。
 - 2002年4月にAT&Tがケンブリッジ研究所を閉鎖した後、RichardsonやHarterらがRealVNC社を設立し、商用版の開発を継続。
 - オープンなプロトコル仕様のため、TightVNC（低速回線向け圧縮強化）、UltraVNC（Windows向け、ファイル転送等の機能追加）、TigerVNC（Unix/Linux向けの高性能フォーク、2009年にTightVNCから分岐）など、多数の互換実装が派生した。
+
+## 関連
+
+- [[remote-desktop-tools|リモートデスクトップツールの比較]] — VNC以外の方式も含めた見取り図。
+- [[macos-screen-sharing|macOSの画面共有]] — Mac標準の画面共有。
 
 ## 出典
 

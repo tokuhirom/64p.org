@@ -1,6 +1,6 @@
 ---
 created: 2026-08-18 13:29
-updated: 2026-09-07 23:30
+updated: 2027-01-02 20:07
 ---
 # Omarchy
 
@@ -57,6 +57,10 @@ Quattroの方向性を最も特徴づけているのがこの点で、AIコー�
 ## dotfilesの管理
 
 Omarchyは「使うファイルを自分でカスタマイズする」前提の作りで、個人設定は`~/.config`、シェルのカスタマイズは`~/.bashrc`、Omarchy自身のファイルは`~/.local/share/omarchy`という置き分けになっている。この構成を活かして`~/.config/hypr/bindings.conf`のような個人設定ファイルだけを選んで複数マシン間で同期する例が、[[mise-dotfiles|miseのdotfiles自動同期]]で紹介されている（`omarchy-update`の前後にチェックポイントを打つ使い方も含む）。
+
+## リモートデスクトップ
+
+別の端末からOmarchyを操作する手段は複数ある。NVIDIA機なら[[echo-remote-desktop|Echo]] (ベータ)、Intel / AMD機なら[[wayshare|WayShare]]や[[tailremote|TailRemote]]、ほかに[[sunshine-moonlight|Sunshine / Moonlight]]。違いは[[remote-desktop-tools|リモートデスクトップツールの比較]]にまとめた。
 
 ## [[manjaro]]との違い
 
